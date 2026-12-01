@@ -584,6 +584,49 @@ table td{border-bottom-color:var(--line)}
 .page-head .sub{font-size:15px}
 .panel>h2,.panel-head h2{font-size:20px}
 @media (max-width:520px){.day{padding:4px 2px 4px 3px;min-height:54px;border-radius:10px}.day .dp{font-size:11px;letter-spacing:-.05em}.wk{font-size:11px;letter-spacing:-.04em}.cal{gap:3px}}
+/* Prop Firms */
+.pf-list{margin-top:18px}
+.pf-h{margin:4px 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+.pf-card{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-edge);box-shadow:var(--glass-hi);border-radius:22px;padding:16px;margin-top:12px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.pf-card.is-open{border-color:rgba(255,255,255,.28)}
+.pf-top{display:grid;grid-template-columns:28px 64px minmax(0,1fr);gap:12px;align-items:center}
+.pf-rank{font:700 20px var(--f-num);color:var(--ink-3);text-align:center}
+.pf-ring .ring-wrap{width:64px}
+.pf-ring .ring-v{font-size:18px}.pf-ring .ring-l{font-size:9px}
+.pf-name{min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pf-name h3{width:100%;overflow-wrap:anywhere}
+.pf-name .sub{width:100%}
+.pf-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:0}
+@media (min-width:760px){.pf-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pf-stats dt{font-size:13px;color:var(--ink-3)}
+.pf-stats dd{margin:0;font:600 19px var(--f-num);font-variant-numeric:tabular-nums}
+.pf-tags{display:flex;flex-wrap:wrap;gap:6px}
+.pf-tag{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-2)}
+.pf-tag.good{color:var(--gain);border-color:rgba(48,209,88,.35);background:rgba(48,209,88,.08)}
+.pf-tag.bad{color:#FF8A80;border-color:rgba(255,69,58,.35);background:rgba(255,69,58,.08)}
+.pf-card .row-btns{margin-top:0}
+.pf-detail{border-top:1px solid var(--line);padding-top:12px}
+.pf-parts{display:grid;gap:10px;margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.pf-form{border:1px solid var(--line-2);border-radius:16px;padding:14px;margin-top:12px;background:rgba(255,255,255,.03)}
+.pf-form [aria-invalid="true"]{border-color:var(--loss)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+/* Finanzen */
+.fin h3{font-size:16px}
+.split{display:flex;height:12px;border-radius:999px;overflow:hidden;margin-top:16px;background:var(--surface-2);gap:2px}
+.split b{display:block;height:100%}
+.sp-ex{background:linear-gradient(90deg,#FF453A,#FF2D55)}
+.sp-po{background:linear-gradient(90deg,#30D158,#0A84FF)}
+.led-form{margin-top:10px}
+.led-list{display:flex;flex-direction:column;margin-top:6px}
+.led-row{display:grid;grid-template-columns:32px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 4px;border-top:1px solid var(--line)}
+.led-row:first-child{border-top:0}
+.led-ic{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;font:700 17px var(--f-num)}
+.led-ic.up{color:var(--gain);background:rgba(48,209,88,.14)}.led-ic.down{color:var(--loss);background:rgba(255,69,58,.14)}
+.led-main{display:flex;flex-direction:column;min-width:0}
+.led-main>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.led-row .icon-only{min-width:36px;min-height:36px;font-size:20px;line-height:1}
+.acard-fin{margin-top:-4px}
+.acard-fin strong{font-weight:600}
 </style>
 </head>
 <body>
@@ -621,7 +664,7 @@ const SESSION_ORDER=['Pre-Asia','Asia','London','Pre-NY','NY Open','NY Midday','
 const SL_REASONS=['Absorption','Key Level','Swing High/Low','Liquidity','VWAP','Feste Punkte'];
 const REACTIONS=['stark','schwach','keine','durchgebrochen'];
 const EXIT_REASONS=['Target','Stop Loss','Break-even','Trailing Stop','Manuell']
-const VIEWS=[['dashboard','Dashboard','dash'],['kalender','Kalender','cal'],['trades','Trades','list'],['auswertung','Auswertung','bars'],['konten','Konten','wallet'],['einstellungen','Einstellungen','sliders']];
+const VIEWS=[['dashboard','Dashboard','dash'],['kalender','Kalender','cal'],['trades','Trades','list'],['auswertung','Auswertung','bars'],['konten','Konten','wallet'],['propfirms','Prop Firms','firm'],['einstellungen','Einstellungen','sliders']];
 const PHASES={evaluation:'Evaluation',funded:'Funded',sim:'Sim'};
 const STATUS_L={aktiv:'Aktiv',bestanden:'Bestanden',verloren:'Verloren'};
 const DDTYPES={eod:'EOD Trailing',intraday:'Intraday Trailing',static:'Static'};
@@ -811,6 +854,7 @@ const ICON={
   sliders:ic('<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>'),
   plus:ic('<path d="M12 5v14M5 12h14"/>'),
   chev:ic('<path d="M9 6l6 6-6 6"/>'),
+  firm:ic('<path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6M3 21h18"/><path d="M9 10h.01M15 10h.01"/>'),
   cam:ic('<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>')
 };
 let logoN=0;
@@ -872,6 +916,7 @@ function renderTopbar(){
   el.innerHTML=`<div class="brand">${markHTML()}</div>
     <button type="button" class="acct-chip" data-nav="konten" aria-label="Konten verwalten. Geöffnet: ${esc(acc.name)}"><span>${esc(acc.name)}</span>${ICON.chev}</button>
     ${recBtn('rec-btn')}
+    <button type="button" class="icon-only" data-nav="propfirms" aria-label="Prop Firms" ${S.view==='propfirms'?'aria-current="page"':''}>${ICON.firm}</button>
     <button type="button" class="icon-only" data-nav="einstellungen" aria-label="Einstellungen" ${S.view==='einstellungen'?'aria-current="page"':''}>${ICON.sliders}</button>`;
 }
 function renderBottom(){
@@ -894,6 +939,7 @@ function renderHead(){
     trades:['Trades',`Alle Trades von ${esc(acc.name)}`,''],
     auswertung:['Auswertung',`Kennzahlen und Psychologie von ${esc(acc.name)}`,''],
     konten:['Konten',S.acctEdit?(S.acctEdit==='new'?'Neues Konto anlegen':'Konto bearbeiten'):`${n} ${n===1?'Konto':'Konten'}. Bestandene und verlorene Konten kannst du hier löschen.`,S.acctEdit?'':`<button type="button" class="btn" data-act="newAcct">${ICON.plus}<span>Konto hinzufügen</span></button>`],
+    propfirms:['Prop Firms','Welche Prop Firm passt zu deinem Trading? Bewertet mit deinen echten Trades.',''],
     einstellungen:['Einstellungen','Kommissionen, Listen und Backup','']
   };
   const [h,s,a]=H[S.view]||H.dashboard;
@@ -906,7 +952,7 @@ function renderView(bg){
   if(!activeAccount()){if(S.formDirty&&v.dataset.v==='onboard')return;v.dataset.v='onboard';v.innerHTML=viewOnboard();return;}
   if(S.view==='konten'&&S.acctEdit){const key='edit-'+S.acctEdit;if(S.formDirty&&v.dataset.v===key)return;v.dataset.v=key;v.innerHTML=viewKonten();return;}
   v.dataset.v=S.view;
-  const f={dashboard:viewDashboard,kalender:viewKalender,trades:viewTrades,auswertung:viewAuswertung,konten:viewKonten,einstellungen:viewSettings}[S.view]||viewDashboard;
+  const f={dashboard:viewDashboard,kalender:viewKalender,trades:viewTrades,auswertung:viewAuswertung,konten:viewKonten,propfirms:viewPropfirms,einstellungen:viewSettings}[S.view]||viewDashboard;
   v.innerHTML=f();
 }
 function kpi(l,v,cls,s){return `<div class="kpi"><div class="kpi-l">${l}</div><div class="kpi-v ${cls||''}">${v}</div>${s?`<div class="kpi-s">${s}</div>`:''}</div>`;}
@@ -1465,7 +1511,7 @@ function viewKonten(){
     if(isNew&&!S.newAcct)S.newAcct=Object.assign(defaultAccount(),{name:'Neues Konto'});
     const a=isNew?S.newAcct:st.accounts.find(x=>x.id===S.acctEdit);
     return `<section class="panel">${acctFormHTML(a,isNew?'new':'edit')}</section>`;}
-  return Object.entries(STATUS_L).map(([k,l])=>{const list=st.accounts.filter(a=>(a.status||'aktiv')===k);
+  return ledgerHTML()+Object.entries(STATUS_L).map(([k,l])=>{const list=st.accounts.filter(a=>(a.status||'aktiv')===k);
     if(!list.length&&k!=='aktiv')return '';
     return `<section class="acct-group"><h2>${l} <span class="sub">${list.length}</span></h2>${list.length?`<div class="acct-cards">${list.map(acctCard).join('')}</div>`:'<p class="empty">Kein aktives Konto. Leg ein neues an oder setz ein Konto wieder auf aktiv.</p>'}</section>`;}).join('');
 }
@@ -1484,7 +1530,7 @@ function acctCard(a){
       <div><dt>Seit Start</dt><dd class="${A.profit>0?'gain':A.profit<0?'loss':''}">${money0(A.profit,true)}</dd></div>
       <div><dt>Trades</dt><dd>${n}</dd></div>
       <div><dt>Puffer</dt><dd class="${A.buffer<=0?'loss':''}">${money0(A.buffer)}</dd></div>
-    </dl>
+    </dl>${ledgerCardLine(a)}
     <div class="mbars">
       <div class="mbar"><span class="tile-l">Profit Target <strong>${pct((+a.profitTarget)>0?clamp(A.profit/(+a.profitTarget),0,1):0)}</strong></span><i class="mb-track"><b class="mb-g" style="width:${((+a.profitTarget)>0?clamp(A.profit/(+a.profitTarget),0,1):0)*100}%"></b></i></div>
       <div class="mbar"><span class="tile-l">Drawdown <strong>${pct(Math.min(A.used,1))}</strong></span><i class="mb-track"><b class="${A.used>=0.5?'mb-r':A.used>=0.3?'mb-y':'mb-b'}" style="width:${Math.min(A.used,1)*100}%"></b></i></div>
@@ -1564,6 +1610,391 @@ function viewSettings(){
     <div class="row-btns">${S.demo?'<button type="button" class="btn ghost" data-act="demoOff">Demo beenden</button>':'<button type="button" class="btn ghost" data-act="demoOn">Demo-Daten ansehen</button>'}</div></section>
   </div>`;
 }
+
+S.pf={open:null,edit:null};S.lf=null;S.ledAll=false;
+/* ---------- Prop Firms: Katalog ---------- */
+/* Stand der Regeln: Recherche Ende November 2026. Firmen ändern Regeln und Preise oft, deshalb ist jeder Plan in der App editierbar.
+   Felder Evaluation: size, target, ml (Max Loss), dd (eod|intraday|static), dll (0 = keins, weich = Tagesstopp), cons (% bester Tag am Gewinn, 0 = keine),
+   minDays, maxMinis, fee (Preis je Versuch), monthly (Gebühr pro Monat), act (Aktivierung), lock (Trailing stoppt bei Start + lock, null = nie).
+   f = Funded-Phase: ml, dd, dll, cons, days (Gewinntage bis Payout), minWin (Mindestgewinn je Gewinntag), buffer (Gewinn, der stehen bleiben muss),
+   cap (max. pro Payout, 0 = keins), pct (max. Anteil am Gewinn je Payout), minPay, split, maxMinis. */
+const PF_STAND='Ende Nov. 2026';
+const PF_DEFAULT=[
+  {id:'lucid-flex-25',firm:'Lucid Trading',name:'LucidFlex 25K',size:25000,target:1250,ml:1000,dd:'eod',dll:0,cons:50,minDays:2,maxMinis:2,fee:93,monthly:false,act:0,lock:100,
+    f:{ml:1000,dd:'eod',dll:0,cons:0,days:5,minWin:0,buffer:0,cap:1000,pct:50,minPay:500,split:90,maxMinis:2},note:'Ohne DLL. Konsistenz 50 % nur in der Evaluation.'},
+  {id:'lucid-flex-25-dll',firm:'Lucid Trading',name:'LucidFlex 25K mit DLL',size:25000,target:1250,ml:1000,dd:'eod',dll:600,cons:40,minDays:2,maxMinis:2,fee:76,monthly:false,act:0,lock:100,
+    f:{ml:1000,dd:'eod',dll:600,cons:0,days:5,minWin:0,buffer:0,cap:1000,pct:50,minPay:500,split:90,maxMinis:2},note:'Günstigere Variante mit weichem Daily Loss Limit und 40 % Konsistenz.'},
+  {id:'lucid-flex-50-dll',firm:'Lucid Trading',name:'LucidFlex 50K mit DLL',size:50000,target:3000,ml:2000,dd:'eod',dll:1200,cons:40,minDays:2,maxMinis:4,fee:126,monthly:false,act:0,lock:100,
+    f:{ml:2000,dd:'eod',dll:1200,cons:0,days:5,minWin:0,buffer:0,cap:2000,pct:50,minPay:500,split:90,maxMinis:4},note:''},
+  {id:'topstep-50',firm:'Topstep',name:'Trading Combine 50K',size:50000,target:3000,ml:2000,dd:'eod',dll:1000,cons:50,minDays:2,maxMinis:5,fee:49,monthly:true,act:149,lock:0,
+    f:{ml:2000,dd:'eod',dll:1000,cons:0,days:5,minWin:150,buffer:0,cap:5000,pct:50,minPay:0,split:90,maxMinis:5},note:'Monatsabo. Konsistenz laut Quellen 50 bis 55 %. Gewinntag im Funded ab 150 $.'},
+  {id:'apex-25-eod',firm:'Apex Trader Funding',name:'25K EOD',size:25000,target:1500,ml:1000,dd:'eod',dll:500,cons:0,minDays:1,maxMinis:4,fee:49,monthly:false,act:119,lock:100,
+    f:{ml:1000,dd:'eod',dll:500,cons:50,days:5,minWin:0,buffer:1100,cap:1000,pct:100,minPay:500,split:100,maxMinis:2},note:'Preis mit dem fast dauerhaften Rabatt; Listenpreis deutlich höher. Max. 6 Payouts pro Konto.'},
+  {id:'apex-50-eod',firm:'Apex Trader Funding',name:'50K EOD',size:50000,target:3000,ml:2000,dd:'eod',dll:1000,cons:0,minDays:1,maxMinis:6,fee:59,monthly:false,act:139,lock:100,
+    f:{ml:2000,dd:'eod',dll:1000,cons:50,days:5,minWin:0,buffer:2100,cap:1500,pct:100,minPay:500,split:100,maxMinis:4},note:'Preis mit Rabatt. Payout-Leiter beginnt bei 1.500 $.'},
+  {id:'apex-50-id',firm:'Apex Trader Funding',name:'50K Intraday',size:50000,target:3000,ml:2000,dd:'intraday',dll:0,cons:0,minDays:1,maxMinis:6,fee:25,monthly:false,act:79,lock:100,
+    f:{ml:2000,dd:'intraday',dll:0,cons:50,days:5,minWin:0,buffer:2100,cap:1500,pct:100,minPay:500,split:100,maxMinis:4},note:'Grenze folgt auch offenen Gewinnen. Preis mit Rabatt.'},
+  {id:'tradeify-select-50',firm:'Tradeify',name:'Select 50K',size:50000,target:3000,ml:2000,dd:'eod',dll:0,cons:40,minDays:3,maxMinis:4,fee:165,monthly:false,act:0,lock:100,
+    f:{ml:2000,dd:'eod',dll:0,cons:0,days:5,minWin:0,buffer:0,cap:0,pct:50,minPay:250,split:90,maxMinis:4},note:'Funded-Pfad „Flex“: keine Konsistenz, 5 Gewinntage.'},
+  {id:'tradeify-growth-50',firm:'Tradeify',name:'Growth 50K',size:50000,target:3000,ml:2000,dd:'eod',dll:1250,cons:0,minDays:1,maxMinis:4,fee:139,monthly:false,act:0,lock:100,
+    f:{ml:2000,dd:'eod',dll:1250,cons:35,days:5,minWin:0,buffer:0,cap:0,pct:50,minPay:250,split:90,maxMinis:4},note:'Funded-Konsistenz geschätzt, vor Kauf prüfen.'},
+  {id:'tpt-25',firm:'Take Profit Trader',name:'Test 25K',size:25000,target:1500,ml:1500,dd:'eod',dll:0,cons:50,minDays:3,maxMinis:3,fee:150,monthly:true,act:130,lock:0,
+    f:{ml:1500,dd:'intraday',dll:0,cons:0,days:1,minWin:0,buffer:1500,cap:0,pct:100,minPay:0,split:80,maxMinis:3},note:'PRO-Konto mit Intraday-Trailing. Auszahlung über dem Puffer ab Tag 1.'},
+  {id:'tpt-50',firm:'Take Profit Trader',name:'Test 50K',size:50000,target:3000,ml:2000,dd:'eod',dll:0,cons:50,minDays:3,maxMinis:6,fee:170,monthly:true,act:130,lock:0,
+    f:{ml:2000,dd:'intraday',dll:0,cons:0,days:1,minWin:0,buffer:2000,cap:0,pct:100,minPay:0,split:80,maxMinis:6},note:'PRO-Konto mit Intraday-Trailing.'},
+  {id:'mffu-rapid-50',firm:'MyFundedFutures',name:'Rapid 50K',size:50000,target:3000,ml:2000,dd:'eod',dll:0,cons:0,minDays:2,maxMinis:5,fee:209,monthly:false,act:0,lock:100,
+    f:{ml:2000,dd:'intraday',dll:0,cons:0,days:1,minWin:0,buffer:2100,cap:0,pct:100,minPay:250,split:90,maxMinis:5},note:'Funded mit Intraday-Trailing, tägliche Payouts über dem Puffer.'},
+  {id:'mffu-pro-50',firm:'MyFundedFutures',name:'Pro 50K',size:50000,target:3000,ml:2000,dd:'eod',dll:0,cons:50,minDays:2,maxMinis:5,fee:265,monthly:false,act:0,lock:100,
+    f:{ml:2000,dd:'eod',dll:0,cons:0,days:10,minWin:0,buffer:2100,cap:0,pct:100,minPay:500,split:80,maxMinis:5},note:'Payout alle 14 Tage, als 10 Handelstage gerechnet.'},
+  {id:'alpha-zero-50',firm:'Alpha Futures',name:'Zero 50K',size:50000,target:3000,ml:2000,dd:'eod',dll:1000,cons:0,minDays:1,maxMinis:3,fee:99,monthly:true,act:0,lock:100,
+    f:{ml:2000,dd:'eod',dll:1000,cons:40,days:5,minWin:0,buffer:0,cap:0,pct:50,minPay:200,split:90,maxMinis:3},note:'Daily Loss Guard 2 %. 40 % Konsistenz erst im Funded.'},
+  {id:'alpha-std-50',firm:'Alpha Futures',name:'Standard 50K',size:50000,target:3000,ml:2000,dd:'eod',dll:0,cons:50,minDays:1,maxMinis:5,fee:79,monthly:true,act:149,lock:100,
+    f:{ml:2000,dd:'eod',dll:1000,cons:0,days:5,minWin:0,buffer:0,cap:0,pct:50,minPay:200,split:80,maxMinis:5},note:'Split 80 %, steigt nach mehreren Payouts.'}
+];
+const PF_DD={eod:'EOD',intraday:'Intraday',static:'Static'};
+const PF_SIMS=1200,PF_FSIMS=800,PF_MAXD=60,PF_FMAXD=60,PF_MINDAYS=5,PF_GOOD=15;
+
+function pfCfg(){const st=settings();return Object.assign({ov:{},custom:[],off:[],src:'all',scale:'dd'},(st&&st.propCfg)||{});}
+function pfSaveCfg(fn){const st=clone(settings());const c=Object.assign({ov:{},custom:[],off:[],src:'all',scale:'dd'},st.propCfg||{});fn(c);st.propCfg=c;persistSettings(st);}
+function pfMerge(base,ov){if(!ov)return base;const p=Object.assign({},base,ov);p.f=Object.assign({},base.f,ov.f||{});return p;}
+function pfOwnPlan(acc){
+  const fcp=acc.funded&&+acc.funded.consistencyPct||0;
+  return {id:'own-'+acc.id,own:true,firm:acc.firm||'Dein Konto',name:acc.name+' (dein Konto)',size:+acc.size,target:+acc.profitTarget||0,ml:+acc.maxLoss,dd:acc.ddType||'eod',dll:+acc.dailyLossLimit||0,
+    cons:+acc.consistencyPct||0,minDays:+acc.minDays||0,maxMinis:+acc.maxMinis||0,fee:acc.cost!=null?+acc.cost:null,monthly:false,act:0,lock:acc.lockAt>0?(+acc.lockAt-(+acc.size)):null,
+    f:{ml:+acc.maxLoss,dd:acc.ddType||'eod',dll:+acc.dailyLossLimit||0,cons:fcp,days:5,minWin:0,buffer:0,cap:0,pct:50,minPay:500,split:90,maxMinis:+acc.maxMinis||0},note:'Regeln aus deinen Kontodaten.'};
+}
+function pfPlans(all){
+  const c=pfCfg();const off=new Set(c.off||[]);
+  const list=PF_DEFAULT.map(p=>pfMerge(p,c.ov[p.id])).concat((c.custom||[]).map(p=>pfMerge(p,null)));
+  const acc=activeAccount();if(acc&&(+acc.profitTarget>0)&&acc.phase==='evaluation')list.unshift(pfOwnPlan(acc));
+  return all?list.map(p=>Object.assign({off:off.has(p.id)},p)):list.filter(p=>!off.has(p.id));
+}
+
+/* ---------- Prop Firms: Verhaltensdaten ---------- */
+function pfRows(src){
+  const st=settings();const accs=st.accounts||[];const byId=new Map(accs.map(a=>[a.id,a]));
+  const trades=allTrades().filter(t=>src==='all'?byId.has(t.accountId):t.accountId===src);
+  trades.sort((a,b)=>sortKey(a)<sortKey(b)?-1:1);
+  const dm=new Map();
+  for(const t of trades){const c=calc(t);const a=byId.get(t.accountId);const ins=INSTR[t.instrument]||INSTR.MNQ;
+    const k$=ins.pv*(+t.contracts||0);
+    const mae=t.mae!=null&&isFinite(t.mae)?Math.abs(+t.mae)*k$:null;const mfe=t.mfe!=null&&isFinite(t.mfe)?Math.abs(+t.mfe)*k$:null;
+    const lo=Math.min(0,c.net,mae!=null?-mae:0);const hi=Math.max(0,c.net,mfe!=null?mfe:0);
+    const norm=1/Math.max(1,+(a&&a.maxLoss)||1000);
+    if(!dm.has(t.date))dm.set(t.date,[]);
+    dm.get(t.date).push({n:c.net,lo,hi,mini:c.mini,norm,hasX:mae!=null||mfe!=null,news:t.regime==='News'||(t.errors||[]).includes('News')});}
+  return [...dm.entries()].map(([d,tr])=>({d,tr,net:round2(sum(tr.map(x=>x.n)))}));
+}
+function pfProfile(days){
+  const n=days.length;if(!n)return null;
+  const nets=days.map(d=>d.net);const tr=days.flatMap(d=>d.tr);
+  const tot=sum(nets);const best=Math.max(...nets);const worst=Math.min(...nets);const m=tot/n;
+  const sd=Math.sqrt(sum(nets.map(x=>(x-m)**2))/Math.max(1,n-1));
+  const ml=avg(tr.map(x=>1/x.norm));
+  let dayDD=[];for(const d of days){let cum=0,peak=0,dd=0;for(const x of d.tr){dd=Math.min(dd,cum+x.lo-peak);peak=Math.max(peak,cum+x.hi);cum+=x.n;peak=Math.max(peak,cum);}dayDD.push(-dd);}
+  const give=tr.filter(x=>x.hi>0).map(x=>x.hi-Math.max(0,x.n));
+  return {n,nTrades:tr.length,tot:round2(tot),avgDay:m,sd,best,worst,bestShare:tot>0?best/tot:null,
+    winDays:nets.filter(x=>x>0).length/n,tradesDay:tr.length/n,maxMinis:Math.max(0,...tr.map(x=>x.mini)),
+    avgDayDD:avg(dayDD),maxDayDD:Math.max(...dayDD),giveback:give.length?avg(give):0,xCov:tr.filter(x=>x.hasX).length/tr.length,
+    news:tr.filter(x=>x.news).length/tr.length,ml,p95loss:(()=>{const s=nets.slice().sort((a,b)=>a-b);return -s[Math.floor(0.05*(n-1))];})()};
+}
+
+/* ---------- Prop Firms: Monte-Carlo-Simulation ---------- */
+function pfDay(acc,day,k,R){
+  /* acc: {bal,floor,hwm,size,ml,dd,lock,dll}; spielt einen Tag; gibt {pnl,dead,dllHit} zurück */
+  let pnl=0,dllHit=false;const start=acc.bal;
+  for(const x of day.tr){
+    const m=k(x);
+    if(R.dll>0&&pnl<=-R.dll){dllHit=true;break;}
+    const low=acc.bal+x.lo*m;
+    if(R.dll>0&&pnl+x.lo*m<=-R.dll){acc.bal=round2(start-R.dll);pnl=-R.dll;dllHit=true;if(acc.bal<=acc.floor)return {pnl,dead:true,dllHit};break;}
+    if(low<=acc.floor){acc.bal=acc.floor;return {pnl:acc.bal-start,dead:true,dllHit};}
+    if(R.dd==='intraday'){acc.hwm=Math.max(acc.hwm,acc.bal+x.hi*m);acc.floor=Math.max(acc.floor,pfTrail(acc,R));}
+    acc.bal+=x.n*m;pnl+=x.n*m;
+    if(R.dd==='intraday'){acc.hwm=Math.max(acc.hwm,acc.bal);acc.floor=Math.max(acc.floor,pfTrail(acc,R));}
+    if(acc.bal<=acc.floor)return {pnl,dead:true,dllHit};
+  }
+  if(R.dd==='eod'){acc.hwm=Math.max(acc.hwm,acc.bal);acc.floor=Math.max(acc.floor,pfTrail(acc,R));}
+  return {pnl,dead:false,dllHit};
+}
+function pfTrail(acc,R){let f=acc.hwm-R.ml;if(R.lock!=null&&isFinite(R.lock))f=Math.min(f,acc.size+R.lock);return f;}
+function pfSim(plan,days,mode,seed){
+  const rnd=mulberry32(seed);const N=days.length;
+  const k=mode==='dd'?(x=>plan.ml*x.norm):(()=>1);
+  const kf=mode==='dd'?(x=>plan.ml*x.norm):(()=>1);
+  const R={ml:plan.ml,dd:plan.dd,dll:+plan.dll||0,lock:plan.lock==null?null:+plan.lock};
+  let pass=0,dead=0,cblock=0,dllDays=0,simDays=0;const passD=[],costs=[];
+  for(let s=0;s<PF_SIMS;s++){
+    const a={bal:plan.size,floor:plan.size-plan.ml,hwm:plan.size,size:plan.size};
+    if(plan.dd==='static')a.hwm=-Infinity;
+    let best=0,d=0,res=null,blocked=false;
+    while(d<PF_MAXD){
+      const day=days[Math.floor(rnd()*N)];const r=pfDay(a,day,k,R);d++;simDays++;if(r.dllHit)dllDays++;
+      best=Math.max(best,r.pnl);
+      if(r.dead){res='dead';break;}
+      const prof=a.bal-plan.size;
+      if(prof>=plan.target&&plan.target>0){
+        const okC=!(plan.cons>0)||best/prof<=plan.cons/100;
+        if(!okC)blocked=true;
+        if(okC&&d>=(+plan.minDays||0)){res='pass';break;}
+      }
+    }
+    if(blocked)cblock++;
+    const cost=plan.fee==null?null:(plan.monthly?(+plan.fee)*Math.max(1,Math.ceil(d/21)):+plan.fee);
+    costs.push(cost);
+    if(res==='pass'){pass++;passD.push(d);}else if(res==='dead')dead++;
+  }
+  /* Funded-Phase: Weg bis zum ersten Payout */
+  const F=plan.f||{};const FR={ml:+F.ml||plan.ml,dd:F.dd||plan.dd,dll:+F.dll||0,lock:plan.lock==null?null:+plan.lock};
+  let fPay=0,fDead=0;const payAmt=[],payD=[];
+  for(let s=0;s<PF_FSIMS;s++){
+    const a={bal:plan.size,floor:plan.size-FR.ml,hwm:plan.size,size:plan.size};if(FR.dd==='static')a.hwm=-Infinity;
+    let best=0,wd=0,d=0;
+    while(d<PF_FMAXD){
+      const day=days[Math.floor(rnd()*N)];const r=pfDay(a,day,kf,FR);d++;
+      if(r.dead){fDead++;break;}
+      best=Math.max(best,r.pnl);if(+F.minWin>0?r.pnl>=+F.minWin:r.pnl>0)wd++;
+      const prof=a.bal-plan.size;if(prof<=0)continue;
+      if(wd<(+F.days||0))continue;
+      if(+F.cons>0&&best/prof>F.cons/100)continue;
+      let amt=Math.min(prof-(+F.buffer||0),prof*((+F.pct||100)/100));if(+F.cap>0)amt=Math.min(amt,+F.cap);
+      if(amt<Math.max(1,+F.minPay||0))continue;
+      fPay++;payAmt.push(amt*((+F.split||100)/100));payD.push(d);break;
+    }
+  }
+  const med=a=>{if(!a.length)return null;const s=a.slice().sort((x,y)=>x-y);return s[Math.floor(s.length/2)];};
+  const pPass=pass/PF_SIMS;const pPay=fPay/PF_FSIMS;
+  const cs=costs.filter(x=>x!=null);const attempt=cs.length?avg(cs):null;
+  const toFunded=attempt!=null&&pPass>0?attempt/pPass+(+plan.act||0):null;
+  const avgPay=payAmt.length?avg(payAmt):0;const ev=pPay*avgPay;const ratio=attempt==null?null:toFunded?ev/toFunded:0;
+  return {pPass,pDead:dead/PF_SIMS,pTime:1-pPass-dead/PF_SIMS,medPass:med(passD),pCblock:cblock/PF_SIMS,pDll:simDays?dllDays/simDays:0,
+    pPay,pFDead:fDead/PF_FSIMS,medPay:med(payD),avgPay,ev,attempt,toFunded,ratio};
+}
+function pfScore(plan,sim,prof,mode){
+  const k=mode==='dd'?plan.ml/prof.ml:1;
+  const need=Math.ceil(prof.maxMinis*k*10-1e-9)/10;
+  const lim=Math.min(+plan.maxMinis||99,plan.f&&+plan.f.maxMinis||99);
+  const sizeFit=need<=lim?100:100*lim/need;
+  const consFit=100*(1-sim.pCblock);
+  const dllFit=plan.dll>0?100*(1-Math.min(1,sim.pDll*4)):100;
+  const fit=(sizeFit+consFit+dllFit)/3;
+  const costS=sim.ratio==null?null:100*(1-Math.exp(-sim.ratio/2.2));
+  const parts=[[sim.pPass*100,0.40],[sim.pPay*100,0.20],[fit,0.20]];if(costS!=null)parts.push([costS,0.20]);
+  const w=sum(parts.map(p=>p[1]));const score=sum(parts.map(p=>p[0]*p[1]))/w;
+  const pro=[],con=[];
+  if(plan.dd==='eod')pro.push('EOD-Drawdown');else if(plan.dd==='static')pro.push('Statischer Drawdown');
+  else if(prof.giveback>0.15*prof.ml)con.push(`Intraday-Trailing: du gibst im Schnitt ${money0(prof.giveback*k)} offenen Gewinn pro Trade ab`);else con.push('Intraday-Trailing');
+  if(!(plan.cons>0))pro.push('Keine Konsistenz in der Evaluation');
+  else if(sim.pCblock>0.25)con.push(`Konsistenz ${plan.cons} % bremst in ${pct(sim.pCblock)} der Läufe`);
+  if(plan.dll>0&&sim.pDll>0.05)con.push(`DLL ${money0(plan.dll)} greift an ${pct(sim.pDll)} deiner Tage`);
+  if(need>lim)con.push(`Erlaubt ${nf1.format(lim)} Minis, du brauchst ${nf1.format(need)}`);
+  if(plan.monthly)con.push('Monatsgebühr');
+  if(plan.f&&+plan.f.cons>0)con.push(`Funded-Konsistenz ${plan.f.cons} %`);
+  if(plan.f&&+plan.f.days<=1)pro.push('Payout ohne Gewinntage-Hürde');
+  return {score,fit,sizeFit,consFit,dllFit,costS,need,lim,pro,con};
+}
+const pfCache=new Map();
+function pfRun(){
+  const c=pfCfg();const st=settings();
+  const src=c.src!=='all'&&!(st.accounts||[]).some(a=>a.id===c.src)?'all':c.src;
+  const days=pfRows(src);const prof=pfProfile(days);
+  if(!prof||prof.n<PF_MINDAYS)return {src,days,prof,res:[]};
+  const sig=days.length+'|'+prof.tot+'|'+prof.nTrades+'|'+c.scale+'|'+allTrades().reduce((m,t)=>Math.max(m,t.updatedAt||t.createdAt||0),0);
+  const res=pfPlans().map((p,i)=>{const key=src+'|'+sig+'|'+JSON.stringify(p);
+    let sim=pfCache.get(key);if(!sim){sim=pfSim(p,days,c.scale,1234+i*7919);pfCache.set(key,sim);}
+    return {p,sim,sc:pfScore(p,sim,prof,c.scale)};});
+  if(pfCache.size>400)pfCache.clear();
+  res.sort((a,b)=>b.sc.score-a.sc.score);
+  return {src,days,prof,res};
+}
+
+/* ---------- Prop Firms: Ansicht ---------- */
+function pfTier(s){return s>=75?['Passt sehr gut','g']:s>=60?['Passt gut','b']:s>=45?['Mittel','y']:['Passt schlecht','r'];}
+function viewPropfirms(){
+  const c=pfCfg();const st=settings();const R=pfRun();const P=R.prof;
+  const srcSel=`<label class="fld"><span class="fl">Datenbasis</span><select data-pf="src"><option value="all" ${R.src==='all'?'selected':''}>Alle Konten</option>${(st.accounts||[]).map(a=>`<option value="${esc(a.id)}" ${R.src===a.id?'selected':''}>${esc(a.name)}</option>`).join('')}</select></label>`;
+  const scaleSeg=`<div class="fld"><span class="fl">Positionsgröße je Plan</span><div class="seg" role="group" aria-label="Positionsgröße">${[['dd','an Drawdown anpassen'],['same','wie bisher']].map(([k,l])=>`<button type="button" data-act="pfScale" data-v="${k}" aria-pressed="${c.scale===k}">${l}</button>`).join('')}</div></div>`;
+  const head=`<section class="panel"><div class="grid2">${srcSel}${scaleSeg}</div>
+    <p class="hint" style="margin-top:10px">${c.scale==='dd'?'Deine Gewinne und Verluste werden im Verhältnis zum Drawdown des Plans skaliert. Bei 2.000 $ Drawdown statt 1.000 $ zählt jeder Trade also doppelt, als würdest du doppelt so groß handeln.':'Deine Trades zählen in jedem Plan mit ihrem echten Dollarbetrag. Größere Konten brauchen dann entsprechend länger bis zum Ziel.'}</p></section>`;
+  if(!P||P.n<PF_MINDAYS)return head+`<section class="panel"><h2>Noch zu wenig Daten</h2><p class="empty">Für die Bewertung brauchst du mindestens ${PF_MINDAYS} Handelstage. Bisher: ${P?P.n:0}. Bis dahin kannst du unten den Katalog prüfen und anpassen.</p></section>`+pfCatalog();
+  const ins=[];
+  if(P.n<PF_GOOD)ins.push(['lv1',`Erst ${P.n} Handelstage: Die Simulation zieht immer wieder aus diesen wenigen Tagen. Nimm das Ranking als grobe Richtung, ab etwa ${PF_GOOD} bis 20 Tagen wird es belastbarer.`]);
+  if(P.avgDay<=0)ins.push(['bad',`Dein Ø Tagesergebnis ist ${money0(P.avgDay,true)}. Mit negativer Erwartung besteht auf Dauer kein Plan; das Ranking zeigt dann vor allem, welche Regeln dir am längsten Zeit geben.`]);
+  if(P.bestShare!=null&&P.bestShare>0.4)ins.push(['lv1',`Dein bester Tag macht ${pct(P.bestShare)} deines Gesamtgewinns aus. Pläne mit 40 bis 50 % Konsistenzregel lassen dich nach dem Ziel weiterhandeln.`]);
+  if(P.giveback>0.15*P.ml)ins.push(['lv1',`Pro Trade gibst du im Schnitt ${money0(P.giveback)} offenen Gewinn wieder ab (${pct(P.giveback/P.ml)} deines Drawdowns). Bei Intraday-Trailing zieht das die Grenze nach oben, EOD-Pläne passen besser.`]);
+  if(P.xCov<0.5)ins.push(['lv1',`Nur ${pct(P.xCov)} deiner Trades haben MAE oder MFE. Ohne diese Werte rechnet die Simulation mit Schlusskursen und unterschätzt das Risiko bei Intraday-Trailing. Trag MAE und MFE im Trade ein.`]);
+  if(P.news>0.1)ins.push(['lv1',`${pct(P.news)} deiner Trades sind als News markiert. Prüf bei Funded-Konten, ob News-Trading erlaubt ist.`]);
+  const fig=(l,v,cls,s)=>`<div><div class="fig-l">${l}</div><div class="fig-v ${cls||''}">${v}</div>${s?`<div class="sub">${s}</div>`:''}</div>`;
+  const prof=`<section class="panel"><h2>Dein Trading-Profil</h2><p class="hint">${P.n} Handelstage, ${P.nTrades} Trades. Grundlage für alle Pläne unten.</p>
+    <div class="figs" style="margin-top:12px">
+      ${fig('Ø Tag',money0(P.avgDay,true),sgn(P.avgDay),`Streuung ± ${money0(P.sd)}`)}
+      ${fig('Gewinntage',pct(P.winDays),'',`${nf1.format(P.tradesDay)} Trades pro Tag`)}
+      ${fig('Bester Tag',money0(P.best,true),'gain',P.bestShare!=null?`${pct(P.bestShare)} vom Gesamtgewinn`:'Gesamt noch nicht im Plus')}
+      ${fig('Schlechtester Tag',money0(P.worst,true),'loss',`${pct(-P.worst/P.ml)} deines Drawdowns`)}
+      ${fig('Ø Rücksetzer im Tag',money0(P.avgDayDD),'',`max. ${money0(P.maxDayDD)}, inkl. MAE`)}
+      ${fig('Gewinn-Abgabe je Trade',money0(P.giveback),'',`aus MFE minus Ergebnis`)}
+      ${fig('Max. Größe',nf1.format(P.maxMinis)+' Minis','',`10 Micros = 1 Mini`)}
+      ${fig('MAE/MFE erfasst',pct(P.xCov),P.xCov<0.5?'warn':'',`der Trades`)}
+    </div>${ins.length?`<div class="alerts" style="margin-top:14px">${ins.map(([k,t])=>`<p class="alert ${k}">${t}</p>`).join('')}</div>`:''}</section>`;
+  const open=S.pf&&S.pf.open;
+  const cards=R.res.map((r,i)=>{const {p,sim,sc}=r;const [tl,tc]=pfTier(sc.score);
+    const det=open===p.id?pfDetail(r):'';
+    return `<article class="pf-card${open===p.id?' is-open':''}">
+      <div class="pf-top">
+        <div class="pf-rank num">${i+1}</div>
+        <div class="pf-ring">${ring(sc.score/100,tc,'Score',nf0.format(sc.score))}</div>
+        <div class="pf-name"><h3>${esc(p.firm)} · ${esc(p.name)}</h3><span class="phase ${tc==='g'?'good':tc==='r'?'bad':''}">${tl}</span>${p.own?'<span class="phase">dein Konto</span>':''}
+          <p class="sub">${money0(p.target)} Ziel · ${money0(p.ml)} ${PF_DD[p.dd]} · ${p.dll>0?'DLL '+money0(p.dll):'kein DLL'} · ${p.cons>0?'Konsistenz '+p.cons+' %':'keine Konsistenz'}</p></div>
+      </div>
+      <dl class="pf-stats">
+        <div><dt>Bestehen</dt><dd class="${sim.pPass>=0.5?'gain':sim.pPass<0.25?'loss':''}">${pct(sim.pPass)}</dd></div>
+        <div><dt>Ø Tage bis bestanden</dt><dd>${sim.medPass!=null?sim.medPass:'–'}</dd></div>
+        <div><dt>Erster Payout</dt><dd class="${sim.pPay>=0.5?'gain':sim.pPay<0.25?'loss':''}">${pct(sim.pPay)}</dd></div>
+        <div><dt>Kosten bis funded</dt><dd>${sim.toFunded!=null?money0(sim.toFunded):'–'}</dd></div>
+      </dl>
+      <div class="pf-tags">${sc.pro.map(t=>`<span class="pf-tag good">${esc(t)}</span>`).join('')}${sc.con.map(t=>`<span class="pf-tag bad">${esc(t)}</span>`).join('')}</div>
+      <div class="row-btns"><button type="button" class="btn ghost sm" data-act="pfOpen" data-id="${esc(p.id)}" aria-expanded="${open===p.id}">${open===p.id?'Details schließen':'Details'}</button>${p.own?'':`<button type="button" class="btn ghost sm" data-act="pfEdit" data-id="${esc(p.id)}">Regeln anpassen</button><button type="button" class="link" data-act="pfHide" data-id="${esc(p.id)}">Ausblenden</button>`}</div>
+      ${det}</article>`;}).join('');
+  const meth=`<section class="panel" id="pf-method"><h2>So wird bewertet</h2><ul class="ins">
+    <li>Die App spielt jeden Plan ${nf0.format(PF_SIMS)}-mal durch. Jeder Lauf zieht zufällig Handelstage aus deinem Journal (Bootstrap), mit allen Trades eines Tages in ihrer Reihenfolge, inklusive MAE und MFE.</li>
+    <li>Pro Lauf gelten die Regeln des Plans: Drawdown-Art (EOD, Intraday, Static) samt Lock, Daily Loss Limit als Tagesstopp, Konsistenz, Mindesttage, höchstens ${PF_MAXD} Handelstage.</li>
+    <li>Danach ${nf0.format(PF_FSIMS)} Läufe im Funded-Konto bis zum ersten Payout: Gewinntage, Puffer, Payout-Grenze, Funded-Konsistenz und Split.</li>
+    <li>Score: 40 % Wahrscheinlichkeit zu bestehen, 20 % Wahrscheinlichkeit für den ersten Payout, 20 % Regel-Passung (Konsistenz, DLL, Positionsgröße), 20 % Kosten-Nutzen (erwarteter erster Payout geteilt durch erwartete Kosten bis funded).</li>
+    <li>Die Simulation nimmt an, dass deine künftigen Tage so aussehen wie deine bisherigen. Sie ist eine Schätzung, keine Garantie, und ersetzt nicht das Regelwerk der Firma.</li></ul></section>`;
+  return head+prof+`<section class="pf-list"><h2 class="pf-h">Ranking <span class="sub">${R.res.length} Pläne · Regeln Stand ${PF_STAND}</span></h2>${cards}</section>`+meth+pfCatalog();
+}
+function pfDetail(r){
+  const {p,sim,sc}=r;const F=p.f||{};
+  const row=(l,a,b)=>`<tr><td>${l}</td><td class="r">${a}</td><td class="r">${b}</td></tr>`;
+  const m=v=>v>0?money0(v):'–';
+  return `<div class="pf-detail">
+    <div class="tbl-wrap"><table><thead><tr><th>Regel</th><th class="r">Evaluation</th><th class="r">Funded</th></tr></thead><tbody>
+      ${row('Kontogröße',money0(p.size),money0(p.size))}${row('Profit Target',money0(p.target),'–')}
+      ${row('Max Loss',money0(p.ml)+' '+PF_DD[p.dd],money0(F.ml||p.ml)+' '+PF_DD[F.dd||p.dd])}
+      ${row('Trailing stoppt bei',p.lock==null?'nie':money0(p.size+(+p.lock)),p.lock==null?'nie':money0(p.size+(+p.lock)))}
+      ${row('Daily Loss Limit',m(p.dll),m(F.dll))}${row('Konsistenz',p.cons>0?p.cons+' %':'–',F.cons>0?F.cons+' %':'–')}
+      ${row('Mindesttage / Gewinntage',p.minDays||'–',(F.days||'–')+(F.minWin>0?` à ${money0(F.minWin)}`:''))}
+      ${row('Max. Minis',p.maxMinis||'–',F.maxMinis||'–')}
+      ${row('Payout',`–`,`${F.cap>0?'max. '+money0(F.cap)+', ':''}${F.pct<100?F.pct+' % vom Gewinn, ':''}${F.buffer>0?'Puffer '+money0(F.buffer)+', ':''}Split ${F.split||100} %`)}
+      ${row('Kosten',p.fee==null?'nicht hinterlegt':money0(p.fee)+(p.monthly?' / Monat':''),p.act>0?'Aktivierung '+money0(p.act):'keine Aktivierung')}
+    </tbody></table></div>
+    <div class="figs" style="margin-top:14px">
+      <div><div class="fig-l">Bestanden</div><div class="fig-v gain">${pct(sim.pPass)}</div><div class="sub">Median ${sim.medPass??'–'} Tage</div></div>
+      <div><div class="fig-l">Drawdown verloren</div><div class="fig-v loss">${pct(sim.pDead)}</div><div class="sub">Zeit abgelaufen ${pct(Math.max(0,sim.pTime))}</div></div>
+      <div><div class="fig-l">Erster Payout</div><div class="fig-v">${pct(sim.pPay)}</div><div class="sub">${sim.avgPay?'Ø '+money0(sim.avgPay)+' an dich':'–'}${sim.medPay?`, nach ${sim.medPay} Tagen`:''}</div></div>
+      <div><div class="fig-l">Kosten-Nutzen</div><div class="fig-v">${sim.ratio!=null?nf1.format(sim.ratio)+'×':'–'}</div><div class="sub">${sim.toFunded!=null?'Kosten bis funded '+money0(sim.toFunded):'Preis fehlt'}</div></div>
+    </div>
+    <div class="pf-parts">${[['Bestehen',sim.pPass*100],['Erster Payout',sim.pPay*100],['Konsistenz-Passung',sc.consFit],['DLL-Passung',sc.dllFit],['Größen-Passung',sc.sizeFit],['Kosten-Nutzen',sc.costS]].map(([l,v])=>`<div class="mbar"><span class="tile-l">${l} <strong>${v==null?'–':nf0.format(v)}</strong></span><i class="mb-track"><b class="${v==null?'':v>=60?'mb-g':v>=40?'mb-y':'mb-r'}" style="width:${v==null?0:clamp(v,0,100)}%"></b></i></div>`).join('')}</div>
+    ${p.note?`<p class="hint" style="margin-top:10px">${esc(p.note)}</p>`:''}
+  </div>`;
+}
+function pfCatalog(){
+  const all=pfPlans(true).filter(p=>!p.own);const c=pfCfg();const ed=S.pf&&S.pf.edit;
+  let form='';
+  if(ed){const base=ed==='new'?{id:newId('pf'),firm:'',name:'',size:50000,target:3000,ml:2000,dd:'eod',dll:0,cons:0,minDays:1,maxMinis:4,fee:null,monthly:false,act:0,lock:100,f:{ml:2000,dd:'eod',dll:0,cons:0,days:5,minWin:0,buffer:0,cap:0,pct:50,minPay:0,split:90,maxMinis:4},note:''}:all.find(p=>p.id===ed);
+    if(base)form=pfFormHTML(base,ed==='new');}
+  const ovN=Object.keys(c.ov||{}).length;
+  return `<section class="panel" id="pf-cat"><div class="panel-head"><h2>Katalog</h2><button type="button" class="btn ghost sm" data-act="pfNew">${ICON.plus}<span>Plan hinzufügen</span></button></div>
+    <p class="hint">Regeln und Preise ändern sich oft und Rabatte sind die Regel. Prüf vor dem Kauf das Regelwerk der Firma und pass den Plan hier an. ${ovN?`${ovN} ${ovN===1?'Plan ist':'Pläne sind'} von dir angepasst.`:''}</p>
+    ${form}
+    <div class="tbl-wrap" style="margin-top:10px"><table><thead><tr><th>Plan</th><th class="r">Ziel</th><th class="r">Max Loss</th><th class="r">Preis</th><th></th></tr></thead><tbody>
+    ${all.map(p=>`<tr class="${p.off?'low':''}"><td>${esc(p.firm)} · ${esc(p.name)}${c.ov[p.id]?' <span class="sub">angepasst</span>':''}</td><td class="r">${money0(p.target)}</td><td class="r">${money0(p.ml)} ${PF_DD[p.dd]}</td><td class="r">${p.fee==null?'–':money0(p.fee)+(p.monthly?'/M':'')}</td>
+      <td class="r"><button type="button" class="link" data-act="pfEdit" data-id="${esc(p.id)}">Bearbeiten</button> <button type="button" class="link" data-act="${p.off?'pfShow':'pfHide'}" data-id="${esc(p.id)}">${p.off?'Einblenden':'Ausblenden'}</button>${c.ov[p.id]?` <button type="button" class="link" data-act="pfReset" data-id="${esc(p.id)}">Zurücksetzen</button>`:''}${(c.custom||[]).some(x=>x.id===p.id)?` <button type="button" class="link danger-link" data-act="pfDel" data-id="${esc(p.id)}">Löschen</button>`:''}</td></tr>`).join('')}
+    </tbody></table></div></section>`;
+}
+const PF_FIELDS=[['firm','Prop Firm','t'],['name','Planname','t'],['size','Kontogröße ($)','n'],['target','Profit Target ($)','n'],['ml','Max Loss ($)','n'],['dd','Drawdown','dd'],['lock','Trailing stoppt bei Start + ($)','n','leer = nie, 0 = beim Startkontostand'],['dll','Daily Loss Limit ($)','n','0 = keins'],['cons','Konsistenz Evaluation (%)','n','0 = keine'],['minDays','Mindest-Handelstage','n'],['maxMinis','Max. Minis','n'],['fee','Preis je Versuch ($)','n','leer = unbekannt'],['monthly','Abrechnung','mo'],['act','Aktivierung ($)','n']];
+const PF_FFIELDS=[['ml','Max Loss Funded ($)','n'],['dd','Drawdown Funded','dd'],['dll','Daily Loss Limit Funded ($)','n'],['cons','Konsistenz Funded (%)','n'],['days','Gewinntage bis Payout','n'],['minWin','Mindestgewinn je Gewinntag ($)','n'],['buffer','Puffer, der stehen bleibt ($)','n'],['cap','Max. je Payout ($)','n','0 = keine Grenze'],['pct','Max. Anteil am Gewinn (%)','n'],['minPay','Mindest-Payout ($)','n'],['split','Profit Split (%)','n'],['maxMinis','Max. Minis Funded','n']];
+function pfFormHTML(p,isNew){
+  const inp=(k,l,t,h,v)=>{if(t==='dd')return `<label class="fld"><span class="fl">${l}</span><select data-pff="${k}">${Object.entries(PF_DD).map(([a,b])=>`<option value="${a}" ${v===a?'selected':''}>${b}</option>`).join('')}</select></label>`;
+    if(t==='mo')return `<label class="fld"><span class="fl">${l}</span><select data-pff="${k}"><option value="0" ${!v?'selected':''}>einmalig</option><option value="1" ${v?'selected':''}>monatlich</option></select></label>`;
+    return `<label class="fld"><span class="fl">${l}</span><input type="text" ${t==='n'?'inputmode="decimal"':''} data-pff="${k}" value="${esc(v==null?'':t==='n'?numStr(v):v)}">${h?`<span class="hint">${h}</span>`:''}</label>`;};
+  return `<div class="pf-form" data-form="pf" data-id="${esc(p.id)}" data-new="${isNew?1:''}">
+    <fieldset><legend>${isNew?'Neuer Plan':'Plan anpassen: '+esc(p.firm+' · '+p.name)}</legend><div class="grid3">${PF_FIELDS.map(([k,l,t,h])=>inp(k,l,t,h,p[k])).join('')}</div></fieldset>
+    <fieldset><legend>Funded-Konto</legend><div class="grid3">${PF_FFIELDS.map(([k,l,t,h])=>inp('f.'+k,l,t,h,(p.f||{})[k])).join('')}</div></fieldset>
+    <label class="fld"><span class="fl">Notiz</span><input type="text" data-pff="note" value="${esc(p.note||'')}"></label>
+    <p class="err" id="pfErr"></p>
+    <div class="row-btns"><button type="button" class="btn ghost" data-act="pfCancel">Abbrechen</button><button type="button" class="btn" data-act="pfSave">${isNew?'Plan anlegen':'Speichern'}</button></div></div>`;
+}
+function pfReadForm(){
+  const form=$('[data-form="pf"]');if(!form)return null;const o={f:{}};let bad=false;
+  $$('[data-pff]',form).forEach(el=>{const k=el.dataset.pff;const isF=k.startsWith('f.');const kk=isF?k.slice(2):k;let v;
+    const meta=(isF?PF_FFIELDS:PF_FIELDS).find(x=>x[0]===kk)||[kk,'','t'];
+    if(meta[2]==='n'){v=parseNum(el.value);if(v!=null&&(!isFinite(v)||v<0)){bad=true;el.setAttribute('aria-invalid','true');}else el.removeAttribute('aria-invalid');}
+    else if(meta[2]==='mo')v=el.value==='1';else v=el.value.trim();
+    if(isF)o.f[kk]=v;else o[kk]=v;});
+  for(const k of ['dll','cons','minDays','act'])if(o[k]==null)o[k]=0;
+  for(const k of ['dll','cons','days','minWin','buffer','cap','minPay'])if(o.f[k]==null)o.f[k]=0;
+  if(o.f.pct==null)o.f.pct=100;if(o.f.split==null)o.f.split=100;
+  let err='';if(bad)err='Bitte nur Zahlen ab 0 eintragen.';
+  else if(!o.firm||!o.name)err='Firma und Planname fehlen.';
+  else if(!(o.size>0&&o.target>0&&o.ml>0))err='Kontogröße, Profit Target und Max Loss müssen größer 0 sein.';
+  else if(o.cons>100||o.f.cons>100||o.f.pct>100||o.f.split>100)err='Prozentwerte höchstens 100.';
+  return {o,err,id:form.dataset.id,isNew:!!form.dataset.new};
+}
+function pfSaveForm(){
+  const r=pfReadForm();if(!r)return;const e=$('#pfErr');if(r.err){if(e)e.textContent=r.err;return;}
+  const isDefault=PF_DEFAULT.some(p=>p.id===r.id);
+  pfSaveCfg(c=>{if(r.isNew){c.custom=(c.custom||[]).concat([Object.assign({id:r.id},r.o)]);}
+    else if(isDefault){c.ov=Object.assign({},c.ov);c.ov[r.id]=r.o;}
+    else c.custom=(c.custom||[]).map(x=>x.id===r.id?Object.assign({id:r.id},r.o):x);});
+  S.pf.edit=null;toast(r.isNew?'Plan angelegt.':'Plan gespeichert.');
+}
+
+/* ---------- Finanzen: Ausgaben und Payouts ---------- */
+const LEDGER_CATS={challenge:'Challenge / Evaluation',reset:'Reset',activation:'Aktivierung',monthly:'Monatsgebühr',data:'Daten / Plattform',other:'Sonstiges'};
+function ledgerAll(){
+  const st=settings();const list=(st.ledger||[]).slice();
+  for(const a of st.accounts||[]){if(a.cost>0&&!list.some(x=>x.type==='expense'&&x.cat==='challenge'&&x.accountId===a.id))
+    list.push({id:'cost-'+a.id,virtual:true,type:'expense',cat:'challenge',amount:+a.cost,accountId:a.id,date:a.createdAt?new Date(a.createdAt).toISOString().slice(0,10):'',note:'aus den Kontodaten'});}
+  return list.sort((a,b)=>(b.date||'').localeCompare(a.date||'')||String(b.id).localeCompare(String(a.id)));
+}
+function ledgerSum(list){const ex=round2(sum(list.filter(x=>x.type==='expense').map(x=>+x.amount||0)));const po=round2(sum(list.filter(x=>x.type==='payout').map(x=>+x.amount||0)));return {ex,po,net:round2(po-ex),roi:ex>0?po/ex:null};}
+function ledgerHTML(){
+  const st=settings();const L=ledgerAll();const T=ledgerSum(L);const ff=S.lf||(S.lf={type:'expense'});
+  const accName=id=>{const a=(st.accounts||[]).find(x=>x.id===id);return a?a.name:'Ohne Konto';};
+  const tot=T.ex+T.po;const exW=tot>0?T.ex/tot*100:50;
+  const groups=[...(st.accounts||[]).map(a=>a.id),null].map(id=>{const l=L.filter(x=>(x.accountId||null)===id);return {id,l,s:ledgerSum(l)};}).filter(g=>g.l.length);
+  const cats=Object.entries(LEDGER_CATS).map(([k,l])=>[l,round2(sum(L.filter(x=>x.type==='expense'&&x.cat===k).map(x=>+x.amount||0)))]).filter(x=>x[1]>0);
+  const accOpts=`<option value="">Ohne Konto</option>`+(st.accounts||[]).map(a=>`<option value="${esc(a.id)}" ${(ff.accountId??activeAccount()?.id)===a.id?'selected':''}>${esc(a.name)}</option>`).join('');
+  const form=`<div class="led-form" data-form="led">
+    <div class="seg" role="group" aria-label="Art des Eintrags">${[['expense','Ausgabe'],['payout','Payout']].map(([k,l])=>`<button type="button" data-act="ledType" data-v="${k}" aria-pressed="${ff.type===k}">${l}</button>`).join('')}</div>
+    <div class="grid3" style="margin-top:10px">
+      <label class="fld"><span class="fl">Datum</span><input type="date" id="ledDate" value="${esc(ff.date||todayStr())}"></label>
+      <label class="fld"><span class="fl">${ff.type==='payout'?'Ausgezahlt an dich ($)':'Betrag ($)'}</span><input type="text" inputmode="decimal" id="ledAmt" value="${esc(ff.amount||'')}" placeholder="${ff.type==='payout'?'nach Split':'z. B. 93'}"></label>
+      <label class="fld"><span class="fl">Konto</span><select id="ledAcc">${accOpts}</select></label>
+      ${ff.type==='expense'?`<label class="fld"><span class="fl">Kategorie</span><select id="ledCat">${Object.entries(LEDGER_CATS).map(([k,l])=>`<option value="${k}" ${(ff.cat||'challenge')===k?'selected':''}>${l}</option>`).join('')}</select></label>`:''}
+      <label class="fld" style="grid-column:span ${ff.type==='expense'?2:3}"><span class="fl">Notiz</span><input type="text" id="ledNote" value="${esc(ff.note||'')}" placeholder="${ff.type==='payout'?'z. B. 1. Payout, Rise':'z. B. Rabattcode 30 %'}"></label>
+    </div><p class="err" id="ledErr"></p>
+    <div class="row-btns"><button type="button" class="btn" data-act="ledAdd">${ff.type==='payout'?'Payout eintragen':'Ausgabe eintragen'}</button></div></div>`;
+  const rows=L.slice(0,S.ledAll?L.length:12).map(x=>`<div class="led-row"><span class="led-ic ${x.type==='payout'?'up':'down'}" aria-hidden="true">${x.type==='payout'?'+':'−'}</span>
+    <div class="led-main"><span>${x.type==='payout'?'Payout':esc(LEDGER_CATS[x.cat]||'Ausgabe')}<span class="sub"> · ${esc(accName(x.accountId))}</span></span><span class="sub">${x.date?fmtDate(x.date)+' '+x.date.slice(0,4):''}${x.note?' · '+esc(x.note):''}</span></div>
+    <span class="pnl-pill ${x.type==='payout'?'up':'down'}">${x.type==='payout'?'+':'−'}${money(+x.amount).replace('−','')}</span>
+    ${x.virtual?`<button type="button" class="link" data-act="editAcct" data-id="${esc(x.accountId)}" title="Kosten im Konto ändern">Konto</button>`:`<button type="button" class="icon-only sm" data-act="ledDel" data-id="${esc(x.id)}" aria-label="Eintrag löschen">×</button>`}</div>`).join('');
+  return `<section class="panel fin" id="finanzen"><div class="panel-head"><h2>Ausgaben und Payouts</h2><span class="sub">über alle Konten</span></div>
+    <div class="kpis">${kpi('Ausgaben',money0(-T.ex),T.ex>0?'loss':'',(n=>n===1?'1 Eintrag':n+' Einträge')(L.filter(x=>x.type==='expense').length))}${kpi('Payouts',money0(T.po,true),T.po>0?'gain':'',(n=>n===1?'1 Auszahlung':n+' Auszahlungen')(L.filter(x=>x.type==='payout').length))}${kpi('Netto',money0(T.net,true),sgn(T.net),T.net>=0?'im Plus':'noch zu holen: '+money0(-T.net))}${kpi('Rückfluss',T.roi!=null?nf2.format(T.roi)+'×':'–','',T.roi!=null?'Payouts je 1 $ Ausgaben':'noch keine Ausgaben')}</div>
+    ${tot>0?`<div class="split" role="img" aria-label="Ausgaben ${money0(T.ex)}, Payouts ${money0(T.po)}"><b class="sp-ex" style="width:${exW.toFixed(2)}%"></b><b class="sp-po" style="width:${(100-exW).toFixed(2)}%"></b></div>
+    <div class="eq-legend"><span><i class="dot" style="background:var(--loss)"></i>Ausgaben ${pct(T.ex/tot)}</span><span><i class="dot" style="background:var(--gain)"></i>Payouts ${pct(T.po/tot)}</span></div>`:''}
+    ${groups.length?`<div class="tbl-wrap" style="margin-top:14px"><table><thead><tr><th>Konto</th><th class="r">Ausgaben</th><th class="r">Payouts</th><th class="r">Netto</th></tr></thead><tbody>${groups.map(g=>`<tr><td>${esc(accName(g.id))}</td><td class="r loss">${g.s.ex?money0(-g.s.ex):'–'}</td><td class="r gain">${g.s.po?money0(g.s.po,true):'–'}</td><td class="r ${sgn(g.s.net)}"><strong>${money0(g.s.net,true)}</strong></td></tr>`).join('')}</tbody></table></div>`:''}
+    ${cats.length?`<p class="sub" style="margin-top:10px">Ausgaben nach Art: ${cats.map(([l,v])=>`${esc(l)} ${money0(v)}`).join(' · ')}</p>`:''}
+    <h3 style="margin-top:18px">Neuer Eintrag</h3>${form}
+    ${L.length?`<h3 style="margin-top:18px">Verlauf</h3><div class="led-list">${rows}</div>${L.length>12?`<button type="button" class="link" data-act="ledMore">${S.ledAll?'Weniger anzeigen':'Alle '+L.length+' anzeigen'}</button>`:''}`:'<p class="empty" style="margin-top:14px">Noch keine Einträge. Trag Challenge-Gebühren, Resets und Aktivierungen als Ausgabe ein und jede Auszahlung als Payout.</p>'}
+  </section>`;
+}
+function ledgerAdd(){
+  const ff=S.lf;const amt=parseNum($('#ledAmt').value);const date=$('#ledDate').value;const e=$('#ledErr');
+  if(amt==null||!isFinite(amt)||amt<=0){e.textContent='Trag einen Betrag größer 0 ein.';return;}
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){e.textContent='Wähl ein Datum.';return;}
+  const x={id:newId('l'),type:ff.type,date,amount:round2(amt),accountId:$('#ledAcc').value||null,cat:ff.type==='expense'?($('#ledCat')||{}).value||'other':null,note:$('#ledNote').value.trim(),createdAt:Date.now()};
+  const st=clone(settings());st.ledger=(st.ledger||[]).concat([x]);S.lf={type:ff.type,accountId:x.accountId??''};persistSettings(st);
+  toast(x.type==='payout'?'Payout eingetragen.':'Ausgabe eingetragen.');
+}
+function ledgerDel(id){
+  const st=clone(settings());const x=(st.ledger||[]).find(y=>y.id===id);if(!x)return;
+  st.ledger=st.ledger.filter(y=>y.id!==id);persistSettings(st);
+  toast('Eintrag gelöscht.',{label:'Rückgängig',fn:()=>{const s2=clone(settings());s2.ledger=(s2.ledger||[]).concat([x]);persistSettings(s2);toast('Eintrag wiederhergestellt.');}});
+}
+function ledgerCardLine(a){const l=ledgerAll().filter(x=>x.accountId===a.id);if(!l.length)return '';const s=ledgerSum(l);
+  return `<p class="sub acard-fin">Ausgaben <span class="loss">${money0(s.ex)}</span> · Payouts <span class="gain">${money0(s.po)}</span> · Netto <strong class="${sgn(s.net)}">${money0(s.net,true)}</strong></p>`;}
 
 /* ---------- Trade-Formular ---------- */
 let F=null;
@@ -1907,6 +2338,20 @@ document.addEventListener('click',e=>{
     case 'importPick':{const f=$('#impFile');if(f)f.click();break;}
     case 'importConfirm':doImport();break;
     case 'importCancel':S.pendingImport=null;S.importErr=null;render();break;
+    case 'pfScale':pfSaveCfg(c=>{c.scale=t.dataset.v;});break;
+    case 'pfOpen':S.pf.open=S.pf.open===t.dataset.id?null:t.dataset.id;{const y=window.scrollY;render();window.scrollTo(0,y);}break;
+    case 'pfEdit':S.pf.edit=t.dataset.id;render();{const f=$('[data-form="pf"]');if(f)f.scrollIntoView({block:'start',behavior:'smooth'});}break;
+    case 'pfNew':S.pf.edit='new';render();{const f=$('[data-form="pf"]');if(f)f.scrollIntoView({block:'start',behavior:'smooth'});}break;
+    case 'pfCancel':S.pf.edit=null;render();break;
+    case 'pfSave':pfSaveForm();break;
+    case 'pfHide':{const id=t.dataset.id;const y=window.scrollY;pfSaveCfg(c=>{c.off=[...new Set([...(c.off||[]),id])];});window.scrollTo(0,y);toast('Plan ausgeblendet.',{label:'Rückgängig',fn:()=>pfSaveCfg(c=>{c.off=(c.off||[]).filter(x=>x!==id);})});break;}
+    case 'pfShow':{const id=t.dataset.id;const y=window.scrollY;pfSaveCfg(c=>{c.off=(c.off||[]).filter(x=>x!==id);});window.scrollTo(0,y);break;}
+    case 'pfReset':{const id=t.dataset.id;const y=window.scrollY;pfSaveCfg(c=>{c.ov=Object.assign({},c.ov);delete c.ov[id];});window.scrollTo(0,y);toast('Plan auf Standard zurückgesetzt.');break;}
+    case 'pfDel':{const id=t.dataset.id;const y=window.scrollY;pfSaveCfg(c=>{c.custom=(c.custom||[]).filter(x=>x.id!==id);c.off=(c.off||[]).filter(x=>x!==id);});window.scrollTo(0,y);toast('Plan gelöscht.');break;}
+    case 'ledType':{S.lf=Object.assign({},S.lf,{type:t.dataset.v,date:($('#ledDate')||{}).value,amount:($('#ledAmt')||{}).value,accountId:($('#ledAcc')||{}).value,note:($('#ledNote')||{}).value});const y=window.scrollY;render();window.scrollTo(0,y);break;}
+    case 'ledAdd':{const y=window.scrollY;ledgerAdd();window.scrollTo(0,y);break;}
+    case 'ledDel':{const y=window.scrollY;ledgerDel(t.dataset.id);window.scrollTo(0,y);break;}
+    case 'ledMore':S.ledAll=!S.ledAll;{const y=window.scrollY;render();window.scrollTo(0,y);}break;
   }
 });
 document.addEventListener('keydown',e=>{
@@ -1923,6 +2368,7 @@ document.addEventListener('change',e=>{
   if(el.closest&&el.closest('#sheet'))return;
   if(el.closest&&el.closest('[data-form="acct"]')){S.formDirty=true;if(el.dataset.af==='phase'){const b=$('#fundedBox');if(b)b.hidden=el.value!=='funded';}return;}
   if(el.id==='acctSel'){setActive(el.value);return;}
+  if(el.dataset.pf==='src'){pfSaveCfg(c=>{c.src=el.value;});return;}
   if(el.dataset.filter){S.tf[el.dataset.filter]=el.value;render();return;}
   if(el.dataset.af2){S.af[el.dataset.af2]=el.value;render();return;}
   if(el.dataset.mx){S.mx[el.dataset.mx]=el.value;const y=window.scrollY;render();window.scrollTo(0,y);return;}
