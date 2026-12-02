@@ -627,6 +627,36 @@ table td{border-bottom-color:var(--line)}
 .led-row .icon-only{min-width:36px;min-height:36px;font-size:20px;line-height:1}
 .acard-fin{margin-top:-4px}
 .acard-fin strong{font-weight:600}
+/* Tagesjournal */
+.jr-hero .panel-head{align-items:flex-start}
+.jr-date{position:relative;overflow:hidden}
+.jr-date input,.jr-file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.jr-file{position:relative;overflow:hidden;margin-top:8px}
+.jr-list{margin-top:18px}
+.jr-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.jr-top h3{font-size:18px}
+.jr-mini{display:flex;gap:18px;margin:0}
+.jr-mini dt{font-size:12px;color:var(--ink-3)}.jr-mini dd{margin:0;font:600 18px var(--f-num)}
+.jr-note{white-space:pre-wrap;color:var(--ink-2);margin:0}
+.jr-editor h3{font-size:16px}
+.jr-editor .fld{margin-top:12px}
+.jr-lvs{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.jr-lv{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px;padding:10px 44px 12px 12px;border:1px solid var(--line-2);border-radius:16px;background:rgba(255,255,255,.03)}
+.jr-lv .fld{margin-top:0}
+.jr-lv .jr-wide,.jr-lv>.fld:nth-child(3){grid-column:1/-1}
+@media (min-width:900px){.jr-lv{grid-template-columns:150px 150px minmax(0,1fr)}.jr-lv>.fld:nth-child(3){grid-column:auto}.jr-lv .jr-wide{grid-column:1/-1}}
+.jr-su{position:relative;border:1px solid var(--line-2);border-radius:18px;padding:12px 14px 14px;margin:12px 0 0;background:rgba(255,255,255,.03);min-width:0}
+.jr-su legend{font-weight:600;padding:0 6px}
+.jr-x{position:absolute;top:8px;right:8px;min-width:36px;min-height:36px;font-size:20px;line-height:1}
+.jr-scale{flex-wrap:wrap}
+.jr-scale button{min-width:40px}
+.jr-shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:8px}
+.jr-shots figure{margin:0;display:flex;flex-direction:column;gap:4px}
+.jr-shots img{width:100%;border-radius:12px}
+.day{position:relative}
+.day .jr-dot{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:#0A84FF;box-shadow:0 0 0 2px rgba(10,132,255,.25)}
+.jr-sum{border:1px solid var(--line-2);border-radius:14px;padding:10px 12px;margin-top:10px;background:rgba(10,132,255,.06)}
+.jr-sum p{margin:2px 0}
 </style>
 </head>
 <body>
@@ -664,7 +694,7 @@ const SESSION_ORDER=['Pre-Asia','Asia','London','Pre-NY','NY Open','NY Midday','
 const SL_REASONS=['Absorption','Key Level','Swing High/Low','Liquidity','VWAP','Feste Punkte'];
 const REACTIONS=['stark','schwach','keine','durchgebrochen'];
 const EXIT_REASONS=['Target','Stop Loss','Break-even','Trailing Stop','Manuell']
-const VIEWS=[['dashboard','Dashboard','dash'],['kalender','Kalender','cal'],['trades','Trades','list'],['auswertung','Auswertung','bars'],['konten','Konten','wallet'],['propfirms','Prop Firms','firm'],['einstellungen','Einstellungen','sliders']];
+const VIEWS=[['dashboard','Dashboard','dash'],['kalender','Kalender','cal'],['journal','Tagesjournal','book'],['trades','Trades','list'],['auswertung','Auswertung','bars'],['konten','Konten','wallet'],['propfirms','Prop Firms','firm'],['einstellungen','Einstellungen','sliders']];
 const PHASES={evaluation:'Evaluation',funded:'Funded',sim:'Sim'};
 const STATUS_L={aktiv:'Aktiv',bestanden:'Bestanden',verloren:'Verloren'};
 const DDTYPES={eod:'EOD Trailing',intraday:'Intraday Trailing',static:'Static'};
@@ -721,7 +751,7 @@ const S={mode:'loading',db:null,uid:null,assets:null,downloads:null,
   demo:null,view:'dashboard',month:null,selDay:null,slow:false,saveErr:null,dbError:null,
   formDirty:false,acctEdit:null,delAcct:null,onboardAcct:null,newAcct:null,tf:{instr:'',result:'',month:'',setup:''},af:{range:'all',instr:'',session:''},mx:{row:'session',col:'confl',metric:'wr'},coach:{text:'',q:''},sample:null,coachDenied:false,pendingImport:null,importErr:null};
 const settings=()=>S.demo?S.demo.settings:S.real.settings;
-const allTrades=()=>S.demo?S.demo.trades:S.real.trades;
+const allTrades=()=>(S.demo?S.demo.trades:S.real.trades).filter(t=>t&&t.kind!=='journal');
 function activeAccount(){const st=settings();if(!st||!st.accounts||!st.accounts.length)return null;return st.accounts.find(a=>a.id===st.activeAccountId)||st.accounts[0];}
 function isLoading(){return S.mode==='loading'||(S.mode==='db'&&!S.real.settingsLoaded&&!S.demo);}
 
@@ -854,6 +884,7 @@ const ICON={
   sliders:ic('<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>'),
   plus:ic('<path d="M12 5v14M5 12h14"/>'),
   chev:ic('<path d="M9 6l6 6-6 6"/>'),
+  book:ic('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h7"/>'),
   firm:ic('<path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6M3 21h18"/><path d="M9 10h.01M15 10h.01"/>'),
   cam:ic('<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>')
 };
@@ -939,6 +970,7 @@ function renderHead(){
     trades:['Trades',`Alle Trades von ${esc(acc.name)}`,''],
     auswertung:['Auswertung',`Kennzahlen und Psychologie von ${esc(acc.name)}`,''],
     konten:['Konten',S.acctEdit?(S.acctEdit==='new'?'Neues Konto anlegen':'Konto bearbeiten'):`${n} ${n===1?'Konto':'Konten'}. Bestandene und verlorene Konten kannst du hier löschen.`,S.acctEdit?'':`<button type="button" class="btn" data-act="newAcct">${ICON.plus}<span>Konto hinzufügen</span></button>`],
+    journal:['Tagesjournal',S.jr.edit&&S.J?`${fmtDate(S.J.date)} · Levels, Setups und Notizen`:'Auch Tage ohne Trade zählen: Levels, beobachtete Setups, Erkenntnisse',''],
     propfirms:['Prop Firms','Welche Prop Firm passt zu deinem Trading? Bewertet mit deinen echten Trades.',''],
     einstellungen:['Einstellungen','Kommissionen, Listen und Backup','']
   };
@@ -952,8 +984,8 @@ function renderView(bg){
   if(!activeAccount()){if(S.formDirty&&v.dataset.v==='onboard')return;v.dataset.v='onboard';v.innerHTML=viewOnboard();return;}
   if(S.view==='konten'&&S.acctEdit){const key='edit-'+S.acctEdit;if(S.formDirty&&v.dataset.v===key)return;v.dataset.v=key;v.innerHTML=viewKonten();return;}
   v.dataset.v=S.view;
-  const f={dashboard:viewDashboard,kalender:viewKalender,trades:viewTrades,auswertung:viewAuswertung,konten:viewKonten,propfirms:viewPropfirms,einstellungen:viewSettings}[S.view]||viewDashboard;
-  v.innerHTML=f();
+  const f={dashboard:viewDashboard,kalender:viewKalender,trades:viewTrades,auswertung:viewAuswertung,konten:viewKonten,propfirms:viewPropfirms,journal:viewJournal,einstellungen:viewSettings}[S.view]||viewDashboard;
+  v.innerHTML=f();if(S.view==='journal')hydrateMedia(v);
 }
 function kpi(l,v,cls,s){return `<div class="kpi"><div class="kpi-l">${l}</div><div class="kpi-v ${cls||''}">${v}</div>${s?`<div class="kpi-s">${s}</div>`:''}</div>`;}
 function statusPill(a){const s=a.status||'aktiv';return s==='aktiv'?'':`<span class="phase ${s==='verloren'?'bad':'good'}">${STATUS_L[s]}</span>`;}
@@ -1096,7 +1128,7 @@ function viewDashboard(){
     ${tile('Profit Factor',s&&s.pf!=null?(s.pf===Infinity?'∞':nf2.format(s.pf)):'–',s&&s.pf>=1.5?'gain':s&&s.pf!=null&&s.pf<1?'loss':'','ab 1,5 stark')}
     ${tile('Expectancy',s&&s.expR!=null?fmtR(s.expR):'–',s?sgnCls(s.expR):'',s?money(s.exp,true)+' pro Trade':'')}
     ${steps}
-    <section class="tile span-half"><div class="tile-head"><h2>Heute</h2><span class="sub">${fmtDate(today)}</span></div>${tr.length?tradeList(tr.slice().reverse()):'<p class="empty">Heute noch kein Trade.</p>'}</section>
+    <section class="tile span-half"><div class="tile-head"><h2>Heute</h2><span class="sub">${fmtDate(today)}</span></div>${tr.length?tradeList(tr.slice().reverse()):'<p class="empty">Heute noch kein Trade.</p>'}<div class="row-btns"><button type="button" class="btn ghost sm" data-jact="open" data-d="${today}">${ICON.book}<span>${journalFor(today)?'Journal von heute öffnen':'Heutigen Tag journalen'}</span></button></div></section>
     <section class="tile span-half"><div class="tile-head"><h2>Letzte Trades</h2>${A.rows.length?'<button type="button" class="link" data-nav="trades">Alle</button>':''}</div>${tradeList(A.rows.slice(-5).reverse())}</section>
   </div>`;
 }
@@ -1132,7 +1164,7 @@ function viewKalender(){
   const mNet=round2(sum(vals.map(g=>g.net)));const green=vals.filter(g=>g.net>0).length,red=vals.filter(g=>g.net<0).length;
   const lead=(new Date(y,m-1,1).getDay()+6)%7;const dim=new Date(y,m,0).getDate();
   const cells=[];for(let i=0;i<lead;i++)cells.push(null);for(let d=1;d<=dim;d++)cells.push(`${y}-${pad(m)}-${pad(d)}`);while(cells.length%7)cells.push(null);
-  const today=todayStr();
+  const today=todayStr();const jrDays=new Map(journals().filter(j=>j.date.startsWith(S.month)).map(j=>[j.date,j]));
   let g=WD.map(w=>`<div class="cal-h">${w}</div>`).join('')+'<div class="cal-h">Woche</div>';
   for(let i=0;i<cells.length;i+=7){let wk=0,has=false;
     for(let j=i;j<i+7;j++){const ds=cells[j];
@@ -1141,14 +1173,15 @@ function viewKalender(){
       if(a){wk+=a.net;has=true;const al=Math.round(14+40*Math.abs(a.net)/maxAbs);const col=a.net>0?'var(--gain)':a.net<0?'var(--loss)':'var(--ink-3)';
         style=`--c:${col};--a:${al}%;--b:${Math.min(85,al+25)}%`;
         inner+=`<span class="dp">${compact(a.net)}</span><span class="dm">${a.n}×${a.sn?` · Ø ${nf1.format(a.ss/a.sn)}`:''}</span>`;}
-      else inner+='<span class="dp"></span><span class="dm"></span>';
-      const label=fmtDate(ds)+(a?`: ${money(a.net,true)}, ${a.n} ${a.n===1?'Trade':'Trades'}`:': kein Handel');
+      else inner+=`<span class="dp"></span><span class="dm">${jrDays.has(ds)?'Journal':''}</span>`;
+      if(jrDays.has(ds))inner+='<span class="jr-dot" aria-hidden="true"></span>';
+      const label=fmtDate(ds)+(a?`: ${money(a.net,true)}, ${a.n} ${a.n===1?'Trade':'Trades'}`:': kein Handel')+(jrDays.has(ds)?', mit Journal-Eintrag':'');
       g+=`<button type="button" class="day${a?' has':''}${ds===today?' today':''}" data-day="${ds}" aria-pressed="${S.selDay===ds}" aria-label="${esc(label)}" style="${style}">${inner}</button>`;}
     g+=`<div class="wk ${wk>0?'gain':wk<0?'loss':''}">${has?compact(round2(wk)):''}</div>`;}
   const sel=S.selDay&&S.selDay.startsWith(S.month)?S.selDay:null;
   let detail;
   if(sel){const dr=A.rows.filter(r=>r.t.date===sel);const dn=round2(sum(dr.map(r=>r.c.net)));
-    detail=`<section class="panel" id="dayPanel"><div class="panel-head"><h2>${fmtDate(sel)}</h2>${dr.length?`<span class="num ${dn>0?'gain':dn<0?'loss':''}" style="font-weight:600;font-size:20px">${money(dn,true)}</span>`:''}</div>${dr.length?tradeList(dr):'<p class="empty">An diesem Tag hast du keinen Trade erfasst.</p>'}<div class="row-btns"><button type="button" class="btn ghost sm" data-act="newTradeDay" data-d="${sel}">${ICON.plus}<span>Trade an diesem Tag erfassen</span></button></div></section>`;}
+    detail=`<section class="panel" id="dayPanel"><div class="panel-head"><h2>${fmtDate(sel)}</h2>${dr.length?`<span class="num ${dn>0?'gain':dn<0?'loss':''}" style="font-weight:600;font-size:20px">${money(dn,true)}</span>`:''}</div>${dr.length?tradeList(dr):'<p class="empty">An diesem Tag hast du keinen Trade erfasst.</p>'}${(()=>{const j=jrDays.get(sel);if(!j)return '';const su=j.setups||[];return `<div class="jr-sum"><p><strong>Journal</strong>${j.bias?' · Bias '+esc(j.bias):''}${j.regime?' · '+esc(j.regime):''}</p><p class="sub">${(j.levels||[]).length} Levels · ${su.length} beobachtete Setups${(j.noTrade||[]).length?' · '+esc(j.noTrade.join(', ')):''}</p>${j.note?`<p class="jr-note">${esc(j.note.length>180?j.note.slice(0,180)+' …':j.note)}</p>`:''}</div>`;})()}<div class="row-btns"><button type="button" class="btn ghost sm" data-act="newTradeDay" data-d="${sel}">${ICON.plus}<span>Trade an diesem Tag erfassen</span></button>${sel<=today?`<button type="button" class="btn ghost sm" data-jact="open" data-d="${sel}">${ICON.book}<span>${jrDays.has(sel)?'Journal öffnen':'Tag journalen'}</span></button>`:''}</div></section>`;}
   else detail=`<section class="panel" id="dayPanel"><h2>Tag auswählen</h2><p class="empty">Tippe auf einen Tag, um seine Trades zu sehen.</p></section>`;
   return `<div class="cal-layout"><section class="panel"><div class="cal-head"><h2>${MONTHS[m-1]} ${y}</h2>
       <div class="cal-nav"><button type="button" class="btn ghost sm" data-act="calPrev" aria-label="Vorheriger Monat">‹</button><button type="button" class="btn ghost sm" data-act="calToday">Heute</button><button type="button" class="btn ghost sm" data-act="calNext" aria-label="Nächster Monat">›</button></div></div>
@@ -1995,6 +2028,244 @@ function ledgerDel(id){
 }
 function ledgerCardLine(a){const l=ledgerAll().filter(x=>x.accountId===a.id);if(!l.length)return '';const s=ledgerSum(l);
   return `<p class="sub acard-fin">Ausgaben <span class="loss">${money0(s.ex)}</span> · Payouts <span class="gain">${money0(s.po)}</span> · Netto <strong class="${sgn(s.net)}">${money0(s.net,true)}</strong></p>`;}
+
+/* ---------- Tagesjournal: Tage ohne Trade, Levels, beobachtete Setups ----------
+   Gespeichert in derselben Tabelle wie die Trades, mit kind:'journal'. allTrades() filtert diese Einträge aus,
+   damit keine Statistik, kein Kontostand und keine Prop-Firm-Bewertung davon berührt wird. */
+const JR_LEVEL_TYPES=['PDH','PDL','PDC','ONH','ONL','VAH','VAL','POC','VWAP','IB High','IB Low','HVN','LVN','Liquidity','Key Level','GEX-Level'];
+const JR_REACT=['Respektiert','Durchbrochen','Nicht erreicht'];
+const JR_NOTRADE=['Kein A-Setup','Nur beobachtet','Nicht am Platz','News / Feiertag','Psyche / Müdigkeit','Bewusst Pause','Limit erreicht'];
+const JR_NOTTAKEN=['Gezögert / Angst','Einstieg verpasst','Nicht am Platz','Regeln nicht erfüllt','Bewusst ausgelassen','Limit erreicht','Erst im Nachhinein gesehen'];
+const JR_OUT=[['Ziel','Ziel erreicht'],['Stop','Stop erreicht'],['BE','Break-even'],['Offen','Unklar']];
+const JR_MIN=5;
+S.jr={edit:null,open:null,f:'all'};S.J=null;
+const journals=()=>(S.demo?S.demo.trades:S.real.trades).filter(t=>t&&t.kind==='journal').sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.createdAt||0)-(a.createdAt||0));
+const journalFor=d=>journals().find(j=>j.date===d)||null;
+function jrSetupR(s){
+  if(s.rManual!=null&&s.rManual!==''&&isFinite(+s.rManual))return +s.rManual;
+  if(s.outcome==='Stop')return -1;if(s.outcome==='BE')return 0;
+  if(s.outcome==='Ziel'){const e=parseNum(s.entry),st=parseNum(s.stop),tg=parseNum(s.target);
+    if(e!=null&&st!=null&&tg!=null&&e!==st)return round2(Math.abs(tg-e)/Math.abs(e-st));return null;}
+  return null;
+}
+function jrBlank(date){const acc=activeAccount();return {id:newId('jr'),kind:'journal',accountId:acc?acc.id:null,date:date||todayStr(),instrument:'NQ',bias:'',regime:'',noTrade:[],levels:[],setups:[],stab:null,note:'',lessons:'',shots:[],createdAt:Date.now()};}
+function jrBlankLevel(){return {id:newId('lv'),price:'',type:'Key Level',reaction:'',note:''};}
+function jrBlankSetup(){return {id:newId('su'),time:'',dir:1,setup:'',confluences:[],entry:'',stop:'',target:'',outcome:'',rManual:'',notTaken:'',valid:null,note:''};}
+function jrOpen(d,id){
+  const ex=id?journals().find(j=>j.id===id):journalFor(d||todayStr());
+  S.J=ex?clone(ex):jrBlank(d);
+  S.J._isNew=!ex;S.jr.edit=S.J.id;S.formDirty=false;
+  if(S.view!=='journal')go('journal');else{render();window.scrollTo(0,0);}
+}
+
+/* ---------- Auswertung ---------- */
+function jrStats(){
+  const J=journals();const tradeDays=new Set(allTrades().map(t=>t.date));
+  const days=J.length,noTradeDays=J.filter(j=>!tradeDays.has(j.date)).length;
+  const lv=J.flatMap(j=>(j.levels||[]).map(l=>Object.assign({date:j.date},l)));
+  const su=J.flatMap(j=>(j.setups||[]).map(s=>Object.assign({date:j.date,instrument:j.instrument},s,{R:jrSetupR(s)})));
+  const done=su.filter(s=>s.outcome==='Ziel'||s.outcome==='Stop');
+  const grp=(list,keyFn)=>{const m=new Map();list.forEach(x=>{[].concat(keyFn(x)).filter(Boolean).forEach(k=>{if(!m.has(k))m.set(k,[]);m.get(k).push(x);});});return m;};
+  const sumS=l=>{const d=l.filter(s=>s.outcome==='Ziel'||s.outcome==='Stop');const rs=l.map(s=>s.R).filter(r=>r!=null);
+    return {n:l.length,nd:d.length,wr:d.length?d.filter(s=>s.outcome==='Ziel').length/d.length:null,avgR:rs.length?avg(rs):null,sumR:rs.length?round2(sum(rs)):null};};
+  const lvByType=[...grp(lv.filter(l=>l.reaction),l=>l.type).entries()].map(([k,l])=>({k,n:l.length,resp:l.filter(x=>x.reaction==='Respektiert').length,brk:l.filter(x=>x.reaction==='Durchbrochen').length,nr:l.filter(x=>x.reaction==='Nicht erreicht').length})).sort((a,b)=>b.n-a.n);
+  const real=allTrades().map(t=>({t,c:calc(t)}));
+  const realBy=grp(real,r=>r.t.setup||'Ohne Setup');
+  const obsBy=grp(su,s=>s.setup||'Ohne Setup');
+  const setupKeys=[...new Set([...obsBy.keys()])];
+  const bySetup=setupKeys.map(k=>{const o=sumS(obsBy.get(k)||[]);const r=realBy.get(k)||[];const rr=r.map(x=>x.c.R).filter(v=>v!=null);
+    return {k,o,rn:r.length,rwr:r.length?r.filter(x=>x.c.net>0).length/r.length:null,ravgR:rr.length?avg(rr):null};}).sort((a,b)=>b.o.n-a.o.n);
+  const byConf=[...grp(su,s=>s.confluences||[]).entries()].map(([k,l])=>Object.assign({k},sumS(l))).sort((a,b)=>b.n-a.n);
+  const byReason=[...grp(su,s=>s.notTaken||'Ohne Angabe').entries()].map(([k,l])=>Object.assign({k},sumS(l))).sort((a,b)=>b.n-a.n);
+  const validMissed=su.filter(s=>s.valid===true);
+  return {days,noTradeDays,lvN:lv.length,lvByType,su,all:sumS(su),done:done.length,bySetup,byConf,byReason,valid:sumS(validMissed)};
+}
+function jrStatsHTML(){
+  const s=jrStats();if(!s.days)return '';
+  const low=n=>n<JR_MIN?' class="low"':'';
+  const wr=v=>v==null?'–':pct(v);const r=v=>v==null?'–':fmtR(v);
+  const fig=(l,v,cls,sub)=>`<div><div class="fig-l">${l}</div><div class="fig-v ${cls||''}">${v}</div>${sub?`<div class="sub">${sub}</div>`:''}</div>`;
+  const ins=[];
+  if(s.valid.n>=JR_MIN&&s.valid.sumR!=null&&s.valid.sumR>0)ins.push(['lv1',`Setups, die nach deinen Regeln handelbar waren, hätten zusammen ${fmtR(s.valid.sumR)} gebracht (${s.valid.n} Setups). Das hast du liegen gelassen.`]);
+  const fear=s.byReason.find(x=>x.k==='Gezögert / Angst');if(fear&&fear.nd>=JR_MIN&&fear.wr!=null&&fear.wr>=0.5)ins.push(['lv1',`Wenn du gezögert hast, hätten ${pct(fear.wr)} der Setups ihr Ziel erreicht (${fear.nd} mit Ergebnis). Zögern kostet dich hier Geld.`]);
+  const bestLv=s.lvByType.filter(x=>x.n>=JR_MIN).map(x=>Object.assign({p:x.resp/x.n},x)).sort((a,b)=>b.p-a.p)[0];
+  if(bestLv)ins.push(['ok',`${bestLv.k} wurde in ${pct(bestLv.p)} der Fälle respektiert (${bestLv.n} Beobachtungen), dein verlässlichstes Level bisher.`]);
+  if(s.su.length&&s.done<JR_MIN)ins.push(['lv1',`Erst ${s.done} beobachtete Setups haben ein Ergebnis (Ziel oder Stop). Trag das Ergebnis nach, sonst bleiben die Trefferquoten leer. Belastbar wird es ab etwa ${JR_MIN} pro Gruppe.`]);
+  const tbl=(head,rows)=>`<div class="tbl-wrap"><table><thead><tr>${head.map((h,i)=>`<th${i?' class="r"':''}>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  return `<section class="panel" id="jr-stats"><h2>Was deine Beobachtungen zeigen</h2>
+    <div class="figs" style="margin-top:12px">
+      ${fig('Journal-Tage',nf0.format(s.days),'',`${s.noTradeDays} davon ohne Trade`)}
+      ${fig('Levels erfasst',nf0.format(s.lvN),'',`${sum(s.lvByType.map(x=>x.n))} mit Reaktion`)}
+      ${fig('Beobachtete Setups',nf0.format(s.all.n),'',`${s.done} mit Ergebnis`)}
+      ${fig('Hätten getroffen',wr(s.all.wr),s.all.wr!=null&&s.all.wr>=0.5?'gain':'',s.all.avgR!=null?`Ø ${r(s.all.avgR)} je Setup`:'Ergebnisse fehlen')}
+    </div>
+    ${ins.length?`<div class="alerts" style="margin-top:14px">${ins.map(([k,t])=>`<p class="alert ${k}">${esc(t)}</p>`).join('')}</div>`:''}
+    ${s.bySetup.length?`<h3 style="margin-top:18px">Setups: gehandelt vs. nur beobachtet</h3><p class="hint">Links deine echten Trades, rechts die Setups, die du nur beobachtet hast. Grau = weniger als ${JR_MIN} Fälle.</p>
+      ${tbl(['Setup','Trades','Win Rate','Ø R','Beobachtet','Hätten getroffen','Ø R'],s.bySetup.map(x=>`<tr${low(x.o.nd)}><td>${esc(x.k)}</td><td class="r">${x.rn||'–'}</td><td class="r">${wr(x.rwr)}</td><td class="r ${sgnCls(x.ravgR)}">${r(x.ravgR)}</td><td class="r">${x.o.n}</td><td class="r">${wr(x.o.wr)}</td><td class="r ${sgnCls(x.o.avgR)}">${r(x.o.avgR)}</td></tr>`).join(''))}`:''}
+    ${s.byReason.length?`<h3 style="margin-top:18px">Warum du Setups nicht genommen hast</h3>
+      ${tbl(['Grund','Setups','Mit Ergebnis','Hätten getroffen','Summe R'],s.byReason.map(x=>`<tr${low(x.nd)}><td>${esc(x.k)}</td><td class="r">${x.n}</td><td class="r">${x.nd}</td><td class="r">${wr(x.wr)}</td><td class="r ${sgnCls(x.sumR)}">${r(x.sumR)}</td></tr>`).join(''))}`:''}
+    ${s.byConf.length?`<h3 style="margin-top:18px">Confluences in beobachteten Setups</h3>
+      ${tbl(['Confluence','Setups','Mit Ergebnis','Hätten getroffen','Ø R'],s.byConf.map(x=>`<tr${low(x.nd)}><td>${esc(x.k)}</td><td class="r">${x.n}</td><td class="r">${x.nd}</td><td class="r">${wr(x.wr)}</td><td class="r ${sgnCls(x.avgR)}">${r(x.avgR)}</td></tr>`).join(''))}`:''}
+    ${s.lvByType.length?`<h3 style="margin-top:18px">Wie Levels reagiert haben</h3>
+      ${tbl(['Level','Beobachtet','Respektiert','Durchbrochen','Nicht erreicht'],s.lvByType.map(x=>`<tr${low(x.n)}><td>${esc(x.k)}</td><td class="r">${x.n}</td><td class="r gain">${pct(x.resp/x.n)}</td><td class="r loss">${pct(x.brk/x.n)}</td><td class="r">${pct(x.nr/x.n)}</td></tr>`).join(''))}`:''}
+  </section>`;
+}
+
+/* ---------- Ansicht ---------- */
+function viewJournal(){
+  if(S.jr.edit&&S.J)return jrEditorHTML();
+  const J=journals();const tradeDays=new Set(allTrades().map(t=>t.date));const today=todayStr();
+  const tj=journalFor(today);
+  const list=J.filter(j=>S.jr.f==='all'||(S.jr.f==='notrade'?!tradeDays.has(j.date):(j.setups||[]).length));
+  const head=`<section class="panel jr-hero"><div class="panel-head"><div><h2>${tj?'Heutiger Eintrag ist angelegt':'Heute journalen'}</h2><p class="hint">${fmtDate(today)}${tradeDays.has(today)?' · mit Trades':' · noch kein Trade'}</p></div>
+    <div class="row-btns" style="margin:0"><button type="button" class="btn" data-jact="open" data-d="${today}">${ICON.plus}<span>${tj?'Heutigen Eintrag öffnen':'Heutigen Tag journalen'}</span></button>
+    <label class="btn ghost jr-date"><span>Anderer Tag</span><input type="date" data-jdate max="${today}" aria-label="Datum für einen Journal-Eintrag wählen"></label></div></div>
+    <p class="hint" style="margin-top:8px">Halte Levels fest, wie sie reagiert haben, und Setups, die du gesehen, aber nicht gehandelt hast, mit Confluences und hypothetischem Ergebnis. Das zählt nicht in deine Trade-Statistik, sondern bekommt eine eigene Auswertung unten.</p></section>`;
+  const filt=`<div class="seg" role="group" aria-label="Einträge filtern" style="margin:18px 0 6px">${[['all','Alle'],['notrade','Tage ohne Trade'],['setups','Mit Setups']].map(([k,l])=>`<button type="button" data-jact="filter" data-v="${k}" aria-pressed="${S.jr.f===k}">${l}</button>`).join('')}</div>`;
+  const cards=list.map(j=>jrCard(j,tradeDays.has(j.date))).join('');
+  return head+jrStatsHTML()+`<section class="jr-list"><h2 class="pf-h">Einträge <span class="sub">${J.length}</span></h2>${J.length?filt:''}${list.length?cards:`<p class="empty">${J.length?'Keine Einträge für diesen Filter.':'Noch keine Einträge. Fang mit dem heutigen Tag an.'}</p>`}</section>`;
+}
+function jrCard(j,traded){
+  const su=j.setups||[];const lv=j.levels||[];const open=S.jr.open===j.id;
+  const res=su.map(s=>({s,R:jrSetupR(s)}));
+  return `<article class="pf-card jr-card${open?' is-open':''}">
+    <div class="jr-top"><div><h3>${fmtDate(j.date)} ${j.date.slice(0,4)}</h3>
+      <div class="pf-tags" style="margin-top:6px">${traded?'<span class="pf-tag">mit Trades</span>':'<span class="pf-tag good">ohne Trade</span>'}${j.instrument?`<span class="pf-tag">${esc(j.instrument)}</span>`:''}${j.bias?`<span class="pf-tag">Bias ${esc(j.bias)}</span>`:''}${j.regime?`<span class="pf-tag">${esc(j.regime)}</span>`:''}${(j.noTrade||[]).map(x=>`<span class="pf-tag">${esc(x)}</span>`).join('')}</div></div>
+      <dl class="jr-mini"><div><dt>Levels</dt><dd>${lv.length}</dd></div><div><dt>Setups</dt><dd>${su.length}</dd></div>${j.stab?`<div><dt>Stabilität</dt><dd>${j.stab}</dd></div>`:''}</dl></div>
+    ${j.note?`<p class="jr-note">${esc(j.note.length>220&&!open?j.note.slice(0,220)+' …':j.note)}</p>`:''}
+    ${open?jrDetail(j,res):''}
+    <div class="row-btns"><button type="button" class="btn ghost sm" data-jact="toggle" data-id="${esc(j.id)}" aria-expanded="${open}">${open?'Weniger':'Details'}</button><button type="button" class="btn ghost sm" data-jact="edit" data-id="${esc(j.id)}">Bearbeiten</button><button type="button" class="link danger-link" data-jact="del" data-id="${esc(j.id)}">Löschen</button></div>
+  </article>`;
+}
+function jrDetail(j,res){
+  const lv=j.levels||[];
+  return `<div class="pf-detail">
+    ${lv.length?`<h3>Levels</h3><div class="tbl-wrap"><table><thead><tr><th>Level</th><th class="r">Preis</th><th>Reaktion</th><th>Notiz</th></tr></thead><tbody>${lv.map(l=>`<tr><td>${esc(l.type)}</td><td class="r num">${esc(l.price||'–')}</td><td class="${l.reaction==='Respektiert'?'gain':l.reaction==='Durchbrochen'?'loss':''}">${esc(l.reaction||'–')}</td><td class="td-text">${esc(l.note||'')}</td></tr>`).join('')}</tbody></table></div>`:''}
+    ${res.length?`<h3 style="margin-top:14px">Beobachtete Setups</h3><div class="tbl-wrap"><table><thead><tr><th>Zeit</th><th>Richtung</th><th>Setup</th><th>Confluences</th><th>Ergebnis</th><th class="r">R</th><th>Nicht genommen</th></tr></thead><tbody>${res.map(({s,R})=>`<tr><td>${esc(s.time||'–')}</td><td>${s.dir===-1?'Short':'Long'}</td><td class="td-text">${esc(s.setup||'–')}${s.valid===true?' <span class="sub">regelkonform</span>':''}</td><td class="td-text">${esc((s.confluences||[]).join(', ')||'–')}</td><td>${esc((JR_OUT.find(o=>o[0]===s.outcome)||[,'–'])[1])}</td><td class="r ${sgnCls(R)}">${R!=null?fmtR(R):'–'}</td><td class="td-text">${esc(s.notTaken||'–')}</td></tr>`).join('')}</tbody></table></div>`:''}
+    ${j.lessons?`<h3 style="margin-top:14px">Erkenntnis</h3><p class="jr-note">${esc(j.lessons)}</p>`:''}
+    ${(j.shots||[]).length?`<div class="jr-shots">${j.shots.map(id=>`<img class="shot" data-media="${esc(id)}" alt="Chart-Screenshot vom ${esc(fmtDate(j.date))}">`).join('')}</div>`:''}
+  </div>`;
+}
+function jrChips(path,opts,cur,multi){cur=cur||(multi?[]:'');return `<div class="chips">${opts.map(v=>`<button type="button" class="chip" data-jchip="${path}" data-v="${esc(v)}" data-multi="${multi?1:''}" aria-pressed="${multi?cur.includes(v):cur===v}">${esc(v)}</button>`).join('')}</div>`;}
+function jrEditorHTML(){
+  const J=S.J;const st=settings()||{};const traded=allTrades().filter(t=>t.date===J.date);
+  const confl=[...new Set([...((st.confluences&&st.confluences.length)?st.confluences:CONF_DEFAULT),...J.setups.flatMap(s=>s.confluences||[])])];
+  const setups=[...new Set([...((st.setups&&st.setups.length)?st.setups:SETUP_DEFAULT),...J.setups.map(s=>s.setup).filter(Boolean)])];
+  const inp=(path,val,ph,mode,lbl,cls)=>`<label class="fld ${cls||''}"><span class="fl">${lbl}</span><input type="${mode==='time'?'time':'text'}" ${mode==='num'?'inputmode="decimal"':''} data-j="${path}" value="${esc(val??'')}" placeholder="${esc(ph||'')}"></label>`;
+  const lvRows=J.levels.map((l,i)=>`<div class="jr-lv">
+      <label class="fld"><span class="fl">Level</span><select data-j="levels.${i}.type">${[...new Set([...JR_LEVEL_TYPES,l.type])].map(t=>`<option ${t===l.type?'selected':''}>${esc(t)}</option>`).join('')}</select></label>
+      ${inp(`levels.${i}.price`,l.price,'z. B. 21450,25','num','Preis')}
+      <div class="fld"><span class="fl">Reaktion</span>${jrChips(`levels.${i}.reaction`,JR_REACT,l.reaction)}</div>
+      ${inp(`levels.${i}.note`,l.note,'z. B. Sweep, dann Reclaim','', 'Notiz','jr-wide')}
+      <button type="button" class="icon-only sm jr-x" data-jact="rmLevel" data-i="${i}" aria-label="Level entfernen">×</button></div>`).join('');
+  const suRows=J.setups.map((s,i)=>{const R=jrSetupR(s);return `<fieldset class="jr-su"><legend>Setup ${i+1}${R!=null?` · <span class="${sgnCls(R)}">${fmtR(R)}</span>`:''}</legend>
+      <button type="button" class="icon-only sm jr-x" data-jact="rmSetup" data-i="${i}" aria-label="Setup entfernen">×</button>
+      <div class="grid3">${inp(`setups.${i}.time`,s.time,'','time','Zeit')}
+        <div class="fld"><span class="fl">Richtung</span><div class="seg" role="group">${[[1,'Long'],[-1,'Short']].map(([v,l])=>`<button type="button" data-jchip="setups.${i}.dir" data-v="${v}" data-num="1" aria-pressed="${s.dir===v}">${l}</button>`).join('')}</div></div>
+        <label class="fld"><span class="fl">Setup</span><select data-j="setups.${i}.setup"><option value="">–</option>${setups.map(x=>`<option ${x===s.setup?'selected':''}>${esc(x)}</option>`).join('')}</select></label>
+        ${inp(`setups.${i}.entry`,s.entry,'','num','Entry (hypothetisch)')}${inp(`setups.${i}.stop`,s.stop,'','num','Stop')}${inp(`setups.${i}.target`,s.target,'','num','Ziel')}</div>
+      <div class="fld"><span class="fl">Confluences</span>${jrChips(`setups.${i}.confluences`,confl,s.confluences,true)}</div>
+      <div class="fld"><span class="fl">Was wäre passiert?</span>${`<div class="seg" role="group">${JR_OUT.map(([v,l])=>`<button type="button" data-jchip="setups.${i}.outcome" data-v="${v}" aria-pressed="${s.outcome===v}">${l}</button>`).join('')}</div>`}</div>
+      <div class="grid3">${inp(`setups.${i}.rManual`,s.rManual,'leer = automatisch','num','Ergebnis in R (optional)')}
+        <div class="fld"><span class="fl">Nach deinen Regeln handelbar?</span><div class="seg" role="group">${[[true,'Ja'],[false,'Nein']].map(([v,l])=>`<button type="button" data-jchip="setups.${i}.valid" data-v="${v}" data-bool="1" aria-pressed="${s.valid===v}">${l}</button>`).join('')}</div></div></div>
+      <div class="fld"><span class="fl">Warum nicht genommen?</span>${jrChips(`setups.${i}.notTaken`,JR_NOTTAKEN,s.notTaken)}</div>
+      ${inp(`setups.${i}.note`,s.note,'Was hast du gesehen?','','Notiz')}
+    </fieldset>`;}).join('');
+  const shots=S.demo?'<p class="hint">In der Demo-Ansicht sind Screenshots deaktiviert.</p>':!S.assets?'<p class="hint">Screenshots brauchen die Verbindung zu Supabase.</p>':
+    `<div class="jr-shots">${(J.shots||[]).map((id,i)=>`<figure><img class="shot" data-media="${esc(id)}" alt="Screenshot ${i+1}"><button type="button" class="link danger-link" data-jact="rmShot" data-i="${i}">Entfernen</button></figure>`).join('')}</div>
+     ${S.jr.up?'<p class="hint">Screenshot wird hochgeladen …</p>':`<label class="btn ghost jr-file"><span>Screenshot hinzufügen</span><input type="file" accept="image/png,image/jpeg,image/gif,image/webp" data-jfile></label>`}${S.jr.upErr?`<p class="err">${esc(S.jr.upErr)}</p>`:''}`;
+  return `<section class="panel jr-editor" data-form="jr">
+    <div class="panel-head"><h2>${J._isNew?'Tag journalen':'Eintrag bearbeiten'}</h2><span class="sub">${traded.length?`${traded.length} ${traded.length===1?'Trade':'Trades'} an diesem Tag`:'kein Trade an diesem Tag'}</span></div>
+    <div class="grid3" style="margin-top:12px">
+      <label class="fld"><span class="fl">Datum</span><input type="date" data-j="date" value="${esc(J.date)}" max="${todayStr()}"></label>
+      <label class="fld"><span class="fl">Instrument</span><select data-j="instrument">${INSTR_LIST.map(x=>`<option ${x===J.instrument?'selected':''}>${x}</option>`).join('')}</select></label>
+      <div class="fld"><span class="fl">Bias</span><div class="seg" role="group">${['Long','Short','Neutral'].map(v=>`<button type="button" data-jchip="bias" data-v="${v}" aria-pressed="${J.bias===v}">${v}</button>`).join('')}</div></div>
+    </div>
+    <div class="fld"><span class="fl">Marktregime</span>${jrChips('regime',REGIMES,J.regime)}</div>
+    <div class="fld"><span class="fl">${traded.length?'Was lief an diesem Tag?':'Warum kein Trade?'}</span>${jrChips('noTrade',JR_NOTRADE,J.noTrade,true)}</div>
+    <h3 style="margin-top:18px">Levels</h3><p class="hint">Welche Levels hattest du auf dem Chart, und wie hat der Markt reagiert?</p>
+    <div class="jr-lvs">${lvRows||''}</div>
+    <div class="row-btns"><button type="button" class="btn ghost sm" data-jact="addLevel">${ICON.plus}<span>Level hinzufügen</span></button></div>
+    <h3 style="margin-top:18px">Beobachtete Setups</h3><p class="hint">Setups, die du gesehen, aber nicht gehandelt hast. Mit Entry, Stop und Ziel rechnet die App das hypothetische R aus.</p>
+    ${suRows}
+    <div class="row-btns"><button type="button" class="btn ghost sm" data-jact="addSetup">${ICON.plus}<span>Setup hinzufügen</span></button></div>
+    <h3 style="margin-top:18px">Tagesnotiz</h3>
+    <div class="grid3"><div class="fld" style="grid-column:1/-1"><span class="fl">Psychische Stabilität heute (1–10)</span><div class="seg jr-scale" role="group">${[1,2,3,4,5,6,7,8,9,10].map(v=>`<button type="button" data-jchip="stab" data-v="${v}" data-num="1" aria-pressed="${J.stab===v}">${v}</button>`).join('')}</div></div></div>
+    <label class="fld"><span class="fl">Was hast du gesehen?</span><textarea rows="4" data-j="note" placeholder="Marktverlauf, Orderflow, Auffälligkeiten">${esc(J.note||'')}</textarea></label>
+    <label class="fld"><span class="fl">Erkenntnis für morgen</span><textarea rows="2" data-j="lessons" placeholder="z. B. Bei Sweep der ONL auf Absorption warten">${esc(J.lessons||'')}</textarea></label>
+    <div class="fld"><span class="fl">Screenshots</span>${shots}</div>
+    <p class="err" id="jrErr"></p>
+    <div class="row-btns"><button type="button" class="btn ghost" data-jact="cancel">Abbrechen</button><button type="button" class="btn" data-jact="save">${J._isNew?'Eintrag speichern':'Änderungen speichern'}</button></div>
+  </section>`;
+}
+
+/* ---------- Bearbeiten ---------- */
+function jrSet(path,val){const ks=path.split('.');let o=S.J;for(let i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks[ks.length-1]]=val;S.formDirty=true;}
+function jrGet(path){return path.split('.').reduce((o,k)=>o==null?o:o[k],S.J);}
+function jrRerender(){const y=window.scrollY;render();window.scrollTo(0,y);}
+function jrValidate(){
+  const J=S.J;if(!/^\d{4}-\d{2}-\d{2}$/.test(J.date||''))return 'Wähl ein Datum.';
+  if(J.date>todayStr())return 'Das Datum liegt in der Zukunft.';
+  const other=journals().find(j=>j.date===J.date&&j.id!==J.id);if(other)return `Für den ${fmtDate(J.date)} gibt es schon einen Eintrag. Öffne ihn über die Liste.`;
+  for(const [i,l] of J.levels.entries()){if(l.price!==''&&l.price!=null&&parseNum(l.price)==null)return `Level ${i+1}: Preis ist keine Zahl.`;}
+  for(const [i,s] of J.setups.entries()){
+    for(const k of ['entry','stop','target','rManual'])if(s[k]!==''&&s[k]!=null&&(parseNum(s[k])==null||!isFinite(parseNum(s[k]))))return `Setup ${i+1}: ${({entry:'Entry',stop:'Stop',target:'Ziel',rManual:'Ergebnis in R'})[k]} ist keine Zahl.`;
+    const e=parseNum(s.entry),st=parseNum(s.stop),tg=parseNum(s.target);
+    if(e!=null&&st!=null&&((s.dir===1&&st>=e)||(s.dir===-1&&st<=e)))return `Setup ${i+1}: Bei ${s.dir===1?'Long liegt der Stop unter':'Short liegt der Stop über'} dem Entry.`;
+    if(e!=null&&tg!=null&&((s.dir===1&&tg<=e)||(s.dir===-1&&tg>=e)))return `Setup ${i+1}: Bei ${s.dir===1?'Long liegt das Ziel über':'Short liegt das Ziel unter'} dem Entry.`;
+    if(s.time&&!/^\d{2}:\d{2}$/.test(s.time))return `Setup ${i+1}: Zeit im Format HH:MM.`;}
+  return '';
+}
+function jrSave(){
+  const err=jrValidate();const e=$('#jrErr');if(err){if(e)e.textContent=err;return;}
+  const J=clone(S.J);delete J._isNew;
+  J.levels=J.levels.filter(l=>l.price!==''||l.reaction||l.note);
+  J.setups=J.setups.map(s=>Object.assign(s,{R:jrSetupR(s)}));
+  J.updatedAt=Date.now();if(!J.accountId){const a=activeAccount();J.accountId=a?a.id:null;}
+  const isNew=S.J._isNew;S.jr.edit=null;S.J=null;S.formDirty=false;S.jr.open=J.id;
+  persistTrade(J).then(()=>{}).catch(()=>{});window.scrollTo(0,0);
+  toast(isNew?'Journal-Eintrag gespeichert.':'Änderungen gespeichert.');
+}
+function jrDelete(id){
+  const j=journals().find(x=>x.id===id);if(!j)return;const copy=clone(j);
+  deleteTrade(id);
+  toast(`Eintrag vom ${fmtDate(j.date)} gelöscht.`,{label:'Rückgängig',fn:()=>{persistTrade(copy);toast('Eintrag wiederhergestellt.');}});
+}
+async function jrUpload(file){
+  if(!file||!S.assets||S.demo||!S.J)return;
+  if(!/^image\/(png|jpeg|gif|webp)$/.test(file.type)){S.jr.upErr='Nur PNG, JPG, GIF oder WebP.';jrRerender();return;}
+  S.jr.up=true;S.jr.upErr='';jrRerender();const J=S.J;
+  try{const r=await S.assets.upload(file,{type:file.type});J.shots=(J.shots||[]).concat([r.id]);S.formDirty=true;}
+  catch(e){S.jr.upErr=e&&e.code==='too_large'?'Das Bild ist größer als 20 MB.':'Upload fehlgeschlagen. Versuch es erneut.';}
+  S.jr.up=false;if(S.J===J)jrRerender();
+}
+document.addEventListener('input',e=>{const el=e.target;if(!el.dataset||el.dataset.j==null||!S.J)return;jrSet(el.dataset.j,el.value);});
+document.addEventListener('change',e=>{const el=e.target;
+  if(el.dataset&&el.dataset.j!=null&&S.J){jrSet(el.dataset.j,el.value);if(el.dataset.j==='date')jrRerender();return;}
+  if(el.dataset&&el.dataset.jdate!=null&&el.value){jrOpen(el.value);return;}
+  if(el.dataset&&el.dataset.jfile!=null&&el.files&&el.files[0])jrUpload(el.files[0]);});
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-jchip]');
+  if(c&&S.J){const p=c.dataset.jchip;let v=c.dataset.v;if(c.dataset.num)v=+v;if(c.dataset.bool)v=v==='true';
+    if(c.dataset.multi){const cur=(jrGet(p)||[]).slice();const i=cur.indexOf(v);if(i>=0)cur.splice(i,1);else cur.push(v);jrSet(p,cur);}
+    else jrSet(p,jrGet(p)===v&&!c.dataset.num&&!c.dataset.bool&&p.split('.').pop()!=='dir'?'':v);
+    jrRerender();return;}
+  const b=e.target.closest('[data-jact]');if(!b)return;const a=b.dataset.jact;
+  switch(a){
+    case 'open':jrOpen(b.dataset.d);break;
+    case 'edit':jrOpen(null,b.dataset.id);break;
+    case 'toggle':S.jr.open=S.jr.open===b.dataset.id?null:b.dataset.id;jrRerender();break;
+    case 'filter':S.jr.f=b.dataset.v;jrRerender();break;
+    case 'del':jrDelete(b.dataset.id);break;
+    case 'addLevel':S.J.levels.push(jrBlankLevel());S.formDirty=true;jrRerender();{const l=$$('.jr-lv');const last=l[l.length-1];if(last){const i=last.querySelector('input');if(i)i.focus();}}break;
+    case 'rmLevel':S.J.levels.splice(+b.dataset.i,1);S.formDirty=true;jrRerender();break;
+    case 'addSetup':S.J.setups.push(jrBlankSetup());S.formDirty=true;jrRerender();{const l=$$('.jr-su');const last=l[l.length-1];if(last)last.scrollIntoView({block:'center',behavior:'smooth'});}break;
+    case 'rmSetup':S.J.setups.splice(+b.dataset.i,1);S.formDirty=true;jrRerender();break;
+    case 'rmShot':S.J.shots.splice(+b.dataset.i,1);S.formDirty=true;jrRerender();break;
+    case 'cancel':S.jr.edit=null;S.J=null;S.formDirty=false;S.jr.upErr='';jrRerender();window.scrollTo(0,0);break;
+    case 'save':jrSave();break;
+  }
+});
 
 /* ---------- Trade-Formular ---------- */
 let F=null;
